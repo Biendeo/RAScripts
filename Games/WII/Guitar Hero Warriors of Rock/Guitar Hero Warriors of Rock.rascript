@@ -13960,7 +13960,7 @@ GHWOR_DLC_SONGS = [
             ),
             InstrumentMetadata(
                 Instrument = INSTRUMENT_VOCALS,
-                ExpertNotesInChart = 618,
+                ExpertNotesInChart = 43,
                 ExpertBaseScore = 19692,
                 FiveStarAchievementMetadata = AchievementMetadata(
                     Title = "I Wonder What It's Like to Be the Head Honcho",
@@ -35482,26 +35482,11 @@ function band_score() => dword_be(BAND_SCORE_ADDR)
 BAND_STARS_ADDR = 0x12c8f5e4
 function band_stars() => dword_be(BAND_STARS_ADDR)
 
+BAND_STARS_WITH_100_PERCENT_STAR_ADDR = 0x12c12f78
+function band_stars_with_100_percent_star() => dword_be(virtual_to_ra_address(dword_be(virtual_to_ra_address(dword_be(virtual_to_ra_address(dword_be(BAND_STARS_WITH_100_PERCENT_STAR_ADDR)) + 0x11da9c8c)) + 0x08)) + 0x14)
+
 BAND_STARS_PROGRESS_ADDR = 0x00cd0d60
 function band_stars_progress() => float_be(BAND_STARS_PROGRESS_ADDR)
-
-function band_stars_with_100_percent_star(instrument) {
-    if (instrument == INSTRUMENT_VOCALS) {
-        return max_of(
-            band_stars_progress() + PLAYER_1.VocalPhrasesHit() / PLAYER_1.VocalPhrasesInChart() * PLAYER_1.IsActiveValue(),
-            band_stars_progress() + PLAYER_2.VocalPhrasesHit() / PLAYER_2.VocalPhrasesInChart() * PLAYER_2.IsActiveValue(),
-            band_stars_progress() + PLAYER_3.VocalPhrasesHit() / PLAYER_3.VocalPhrasesInChart() * PLAYER_3.IsActiveValue(),
-            band_stars_progress() + PLAYER_4.VocalPhrasesHit() / PLAYER_4.VocalPhrasesInChart() * PLAYER_4.IsActiveValue()
-        )
-    } else {
-        return max_of(
-            band_stars_progress() + PLAYER_1.NotesHit() / PLAYER_1.NotesInChart() * PLAYER_1.IsActiveValue(),
-            band_stars_progress() + PLAYER_2.NotesHit() / PLAYER_2.NotesInChart() * PLAYER_2.IsActiveValue(),
-            band_stars_progress() + PLAYER_3.NotesHit() / PLAYER_3.NotesInChart() * PLAYER_3.IsActiveValue(),
-            band_stars_progress() + PLAYER_4.NotesHit() / PLAYER_4.NotesInChart() * PLAYER_4.IsActiveValue()
-        )
-    }
-}
 
 BAND_STREAK_ADDR = 0x00e7e354
 function band_streak() => dword_be(BAND_STREAK_ADDR)
@@ -35615,15 +35600,6 @@ function power_challenge_star_trigger(song, stars) {
             player.IsActive()
             && player.DifficultyIgnoringExpertPlus() == DIFFICULTY_EXPERT
             && !player.AreCheatsOn()
-            && (
-                (
-                    player.Instrument() == INSTRUMENT_VOCALS
-                    && band_stars_progress() + player.VocalPhrasesHit() / player.VocalPhrasesInChart() >= stars
-                ) || (
-                    player.Instrument() != INSTRUMENT_VOCALS
-                    && band_stars_progress() + player.HighestStreak() / player.NotesInChart() >= stars
-                )
-            )
             && player.ArePowersOn()
         )
     }
@@ -35633,6 +35609,7 @@ function power_challenge_star_trigger(song, stars) {
         && !is_no_fail_on()
         && !are_leaderboards_disabled_due_to_pausing()
         && is_you_rock_reached_quickplay()
+        && band_stars_with_100_percent_star() >= stars
         && player_trigger_whens
 }
 
@@ -36963,7 +36940,7 @@ for song in SONGS {
                 start = leaderboard_power_challenge_start_two_songs(song, other_song, instrument.Instrument),
                 cancel = (!was_in_song() && !is_saving()) || are_leaderboards_disabled_due_to_pausing() || song_position() < 0.0,
                 submit = is_you_rock_reached_quickplay(),
-                value = band_stars_with_100_percent_star(instrument),
+                value = band_stars_with_100_percent_star(),
                 format = "VALUE"
             )
         } else if (instrument.Instrument != INSTRUMENT_GUITAR && song.Title == "Suicide & Redemption K.H.") {
@@ -37045,7 +37022,7 @@ for song in SONGS {
                 start = leaderboard_power_challenge_start_two_songs(song, other_song, instrument.Instrument),
                 cancel = (!was_in_song() && !is_saving()) || are_leaderboards_disabled_due_to_pausing() || song_position() < 0.0,
                 submit = is_you_rock_reached_quickplay(),
-                value = band_stars_with_100_percent_star(instrument),
+                value = band_stars_with_100_percent_star(),
                 format = "VALUE"
             )
         } else if (song.Title == "Sweet Home Alabama (Live) (GH5)") {
@@ -37108,7 +37085,7 @@ for song in SONGS {
                 start = leaderboard_power_challenge_start(song, instrument.Instrument),
                 cancel = (!was_in_song() && !is_saving()) || are_leaderboards_disabled_due_to_pausing() || song_position() < 0.0,
                 submit = is_you_rock_reached_quickplay(),
-                value = band_stars_with_100_percent_star(instrument),
+                value = band_stars_with_100_percent_star(),
                 format = "VALUE"
             )
 
@@ -38242,7 +38219,7 @@ function six_star_achievement_trigger() {
         && !is_no_fail_on()
         && !are_leaderboards_disabled_due_to_pausing()
         && is_you_rock_reached_quickplay()
-        && band_stars() == 6
+        && band_stars_with_100_percent_star() == 6
         && player_trigger_whens
 }
 

@@ -7,5 +7,5 @@ Please view the corresponding `Games` for more information.
 ## Setup
 
 - RAScript files require [RATools](https://github.com/Jamiras/RATools/releases) to interpret.
-- Python scripts run in their directory using Python 3.11 (`winget install Python.Python.3.11`).
-	- All dependencies are in `requirements.txt`, install with `pip install -r requirements.txt`.
+- Python scripts run in their directory using `uv` and Python 3.14. (https://github.com/astral-sh/uv).
+	- All dependencies are in `pyproject.toml`, `uv` will handle this for you.

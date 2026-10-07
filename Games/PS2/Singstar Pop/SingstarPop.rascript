@@ -125,7 +125,7 @@ SONG_DETAILS = [
                 Phrases = 66,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637946,
-                    Name = "Heartbeat (Phrase Achievement)" // TODO:
+                    Name = "Like a Symphony"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -146,12 +146,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7450,
             Id = 634536,
-            Name = "Heartbeat (Easy Achievement)" // TODO:
+            Name = "And I Was Dancing with You"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6910,
             Id = 637945,
-            Name = "Heartbeat (Hard Achievement)" // TODO:
+            Name = "Drumming to the Beat"
         )
     ),
     Song(
@@ -187,7 +187,7 @@ SONG_DETAILS = [
                 Phrases = 81,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637949,
-                    Name = "Pieces Of Me (Phrase Achievement)" // TODO:
+                    Name = "Am I That Obvious?"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -208,12 +208,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 637947,
-            Name = "Pieces Of Me (Easy Achievement)" // TODO:
+            Name = "Fall, with You, I Fall So Fast"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5780,
             Id = 637948,
-            Name = "Pieces Of Me (Hard Achievement)" // TODO:
+            Name = "I Can Hardly Catch My Breath, I Hope It Lasts"
         )
     ),
     Song(
@@ -257,7 +257,7 @@ SONG_DETAILS = [
                 Phrases = 80,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637952,
-                    Name = "Sk8er Boi (Phrase Achievement)" // TODO:
+                    Name = "How We Rock Each Other's World"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -278,12 +278,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 637950,
-            Name = "Sk8er Boi (Easy Achievement)" // TODO:
+            Name = "Can I Make It Any More Obvious?"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5790,
             Id = 637951,
-            Name = "Sk8er Boi (Hard Achievement)" // TODO:
+            Name = "He Wasn't Good Enough for Her"
         )
     ),
     Song(
@@ -331,7 +331,7 @@ SONG_DETAILS = [
                 Phrases = 122,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637955,
-                    Name = "Crazy In Love (Phrase Achievement)" // TODO:
+                    Name = "You're Making a Fool of Me"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -352,12 +352,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 637953,
-            Name = "Crazy In Love (Easy Achievement)" // TODO:
+            Name = "If You Ain't There, Ain't Nobody Else to Impress"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5800,
             Id = 637954,
-            Name = "Crazy In Love (Hard Achievement)" // TODO:
+            Name = "Your Kiss Got Me Hoping You'll Save Me Right Now"
         )
     ),
     Song(
@@ -421,7 +421,7 @@ SONG_DETAILS = [
                 Phrases = 74,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637959,
-                    Name = "That Was a Different Thing" // TODO:
+                    Name = "That Was a Different Thing"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -442,7 +442,7 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 637956,
-            Name = "We're Tryin' to Take It Slow" // TODO:
+            Name = "We're Tryin' to Take It Slow"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6260,
@@ -491,7 +491,7 @@ SONG_DETAILS = [
                 Phrases = 54,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637962,
-                    Name = "What's My Age Again? (Phrase Achievement)" // TODO:
+                    Name = "Nobody Likes You When You're Twenty-Three"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -512,12 +512,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6810,
             Id = 637960,
-            Name = "What's My Age Again? (Easy Achievement)" // TODO:
+            Name = "What the Hell Is ADD?"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6270,
             Id = 637961,
-            Name = "What's My Age Again? (Hard Achievement)" // TODO:
+            Name = "What the Hell Is Call ID?"
         )
     ),
     Song(
@@ -565,7 +565,7 @@ SONG_DETAILS = [
                 Phrases = 35,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637965,
-                    Name = "Should I Stay Or Should I Go (Phrase Achievement)" // TODO:
+                    Name = "Darling, You Got to Let Me Know"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -586,12 +586,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6820,
             Id = 637963,
-            Name = "Should I Stay Or Should I Go (Easy Achievement)" // TODO:
+            Name = "You're Happy When I'm on My Knees"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6280,
             Id = 637964,
-            Name = "Should I Stay Or Should I Go (Hard Achievement)" // TODO:
+            Name = "Should I Cool It, or Should I Blow?"
         )
     ),
     Song(
@@ -631,7 +631,7 @@ SONG_DETAILS = [
                 Phrases = 77,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637968,
-                    Name = "Bohemian Like You (Phrase Achievement)" // TODO:
+                    Name = "I Guess It's Fair If He Always Pays the Rent"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -652,12 +652,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7280,
             Id = 637966,
-            Name = "Bohemian Like You (Easy Achievement)" // TODO:
+            Name = "I Really Love Your Hairdo"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6740,
             Id = 637967,
-            Name = "Bohemian Like You (Hard Achievement)" // TODO:
+            Name = "Oh, Yeah, I Wait Tables, Too"
         )
     ),
     Song(
@@ -688,7 +688,7 @@ SONG_DETAILS = [
                 Phrases = 48,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637971,
-                    Name = "Paid In Full (Phrase Achievement)" // TODO:
+                    Name = "Fish, Which Is My Favorite Dish"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -706,12 +706,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7290,
             Id = 637969,
-            Name = "Paid In Full (Easy Achievement)" // TODO:
+            Name = "Thinkin' of a Master Plan"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6750,
             Id = 637970,
-            Name = "Paid In Full (Hard Achievement)" // TODO:
+            Name = "How Could I Get Some Dead Presidents?"
         )
     ),
     Song(
@@ -744,7 +744,7 @@ SONG_DETAILS = [
                 Phrases = 65,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637974,
-                    Name = "Stacy's Mom (Chris) (Phrase Achievement)" // TODO:
+                    Name = "Did Your Mom Get Back from Her Business Trip?"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -767,7 +767,7 @@ SONG_DETAILS = [
                 Phrases = 54,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637975,
-                    Name = "Stacy's Mom (Adam) (Phrase Achievement)" // TODO:
+                    Name = "Your Mom Came Out with Just a Towel On"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -788,12 +788,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7300,
             Id = 637972,
-            Name = "Stacy's Mom (Easy Achievement)" // TODO:
+            Name = "I Know It Might Be Wrong"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6760,
             Id = 637973,
-            Name = "Stacy's Mom (Hard Achievement)" // TODO:
+            Name = "Stacy, Can't You See? You're Just Not the Girl for Me"
         )
     ),
     Song(
@@ -821,7 +821,7 @@ SONG_DETAILS = [
                 Phrases = 100,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637978,
-                    Name = "Love Machine (Phrase Achievement)" // TODO:
+                    Name = "We're Living in Two Tribes"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -842,12 +842,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7760,
             Id = 637976,
-            Name = "Love Machine (Easy Achievement)" // TODO:
+            Name = "We're Gift Wrapped Kitty Cats"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7220,
             Id = 637977,
-            Name = "Love Machine (Hard Achievement)" // TODO:
+            Name = "What Will the Neighbours Say, This Time?"
         )
     ),
     Song(
@@ -891,7 +891,7 @@ SONG_DETAILS = [
                 Phrases = 82,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637981,
-                    Name = "I Just Wanna Live (Phrase Achievement)" // TODO:
+                    Name = "Lifestyles of the Rich and Famous"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -912,12 +912,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6980,
             Id = 637979,
-            Name = "I Just Wanna Live (Easy Achievement)" // TODO:
+            Name = "I'm Paranoid of All the People I Meet"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6440,
             Id = 637980,
-            Name = "I Just Wanna Live (Hard Achievement)" // TODO:
+            Name = "We've Already Seen the Worst That This Life Can Bring"
         )
     ),
     Song(
@@ -953,7 +953,7 @@ SONG_DETAILS = [
                 Phrases = 38,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637984,
-                    Name = "Main Offender (Phrase Achievement)" // TODO:
+                    Name = "Why Me?"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -974,12 +974,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6170,
             Id = 637982,
-            Name = "Main Offender (Easy Achievement)" // TODO:
+            Name = "I Got a Lotta Nerve That I'm Ready to Pass"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5630,
             Id = 637983,
-            Name = "Main Offender (Hard Achievement)" // TODO:
+            Name = "I Spit on Those That I Care Less About"
         )
     ),
     Song(
@@ -1019,7 +1019,7 @@ SONG_DETAILS = [
                 Phrases = 55,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637987,
-                    Name = "The Reason (Phrase Achievement)" // TODO:
+                    Name = "To Change Who I Used to Be"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1040,12 +1040,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7460,
             Id = 637985,
-            Name = "The Reason (Easy Achievement)" // TODO:
+            Name = "I'm Not a Perfect Person"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6920,
             Id = 637986,
-            Name = "The Reason (Hard Achievement)" // TODO:
+            Name = "I'm Sorry That I Hurt You"
         )
     ),
     Song(
@@ -1081,7 +1081,7 @@ SONG_DETAILS = [
                 Phrases = 59,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637990,
-                    Name = "Stop (Phrase Achievement)" // TODO:
+                    Name = "When Your Soul Is Torn in Two"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1102,12 +1102,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6180,
             Id = 637988,
-            Name = "Stop (Easy Achievement)" // TODO:
+            Name = "I Gave You All the Love I Had in Me"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5640,
             Id = 637989,
-            Name = "Stop (Hard Achievement)" // TODO:
+            Name = "Time After Time I Tried to Walk Away"
         )
     ),
     Song(
@@ -1135,7 +1135,7 @@ SONG_DETAILS = [
                 Phrases = 86,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637993,
-                    Name = "Eyes On You (Phrase Achievement)" // TODO:
+                    Name = "Tonight Anything Is Possible"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1156,12 +1156,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6640,
             Id = 637991,
-            Name = "Eyes On You (Easy Achievement)" // TODO:
+            Name = "It's About Time to Get Rowdy"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6100,
             Id = 637992,
-            Name = "Eyes On You (Hard Achievement)" // TODO:
+            Name = "Excite It Over Here"
         )
     ),
     Song(
@@ -1201,7 +1201,7 @@ SONG_DETAILS = [
                 Phrases = 93,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637996,
-                    Name = "Super Duper Love (Are You Diggin' On Me?) Pt. 1 (Phrase Achievement)" // TODO:
+                    Name = "Wait a Minute"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1222,12 +1222,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6650,
             Id = 637994,
-            Name = "Super Duper Love (Are You Diggin' On Me?) Pt. 1 (Easy Achievement)" // TODO:
+            Name = "You Stood There Holdin' My Hand"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6110,
             Id = 637995,
-            Name = "Super Duper Love (Are You Diggin' On Me?) Pt. 1 (Hard Achievement)" // TODO:
+            Name = "I'm as Proud as a Girl Can Be"
         )
     ),
     Song(
@@ -1263,7 +1263,7 @@ SONG_DETAILS = [
                 Phrases = 65,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 637999,
-                    Name = "Somewhere Only We Know (Phrase Achievement)" // TODO:
+                    Name = "This Could Be the End of Everything"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1284,12 +1284,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6660,
             Id = 637997,
-            Name = "Somewhere Only We Know (Easy Achievement)" // TODO:
+            Name = "I'm Getting Tired and I Need Somewhere to Begin"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6120,
             Id = 637998,
-            Name = "Somewhere Only We Know (Hard Achievement)" // TODO:
+            Name = "Is This the Place That I've Been Dreaming Of?"
         )
     ),
     Song(
@@ -1337,7 +1337,7 @@ SONG_DETAILS = [
                 Phrases = 61,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638002,
-                    Name = "In Your Eyes (Phrase Achievement)" // TODO:
+                    Name = "I Don't Feel Like Coming Down"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1358,12 +1358,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7120,
             Id = 638000,
-            Name = "In Your Eyes (Easy Achievement)" // TODO:
+            Name = "My Heart Is Sinking, Too"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6580,
             Id = 638001,
-            Name = "In Your Eyes (Hard Achievement)" // TODO:
+            Name = "Is the World Still Spinning Around?"
         )
     ),
     Song(
@@ -1408,7 +1408,7 @@ SONG_DETAILS = [
                 Phrases = 61,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638005,
-                    Name = "Do Wah Diddy Diddy (Manfred Mann) (Phrase Achievement)" // TODO:
+                    Name = "I Knew We Was Falling in Love"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1431,7 +1431,7 @@ SONG_DETAILS = [
                 Phrases = 38,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638006,
-                    Name = "Do Wah Diddy Diddy (Backing Singers) (Phrase Achievement)" // TODO:
+                    Name = "Wedding Bells Are Gonna Chime"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1452,12 +1452,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7130,
             Id = 638003,
-            Name = "Do Wah Diddy Diddy (Easy Achievement)" // TODO:
+            Name = "There She Was Just Walkin' Down the Street"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6590,
             Id = 638004,
-            Name = "Do Wah Diddy Diddy (Hard Achievement)" // TODO:
+            Name = "Snappin' Her Fingers and Shufflin' Her Feet"
         )
     ),
     Song(
@@ -1485,7 +1485,7 @@ SONG_DETAILS = [
                 Phrases = 52,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638009,
-                    Name = "Personal Jesus (Phrase Achievement)" // TODO:
+                    Name = "Reach Out and Touch Faith"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1506,12 +1506,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7140,
             Id = 638007,
-            Name = "Personal Jesus (Easy Achievement)" // TODO:
+            Name = "Flesh and Bone by the Telephone"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6600,
             Id = 638008,
-            Name = "Personal Jesus (Hard Achievement)" // TODO:
+            Name = "I Will Deliver, You Know I'm a Forgiver"
         )
     ),
     Song(
@@ -1543,7 +1543,7 @@ SONG_DETAILS = [
                 Phrases = 79,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638012,
-                    Name = "Obviously (Phrase Achievement)" // TODO:
+                    Name = "I Never Will Be Good Enough for Her"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1564,12 +1564,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7600,
             Id = 638010,
-            Name = "Obviously (Easy Achievement)" // TODO:
+            Name = "He's in the Marines, He'd Kill Me"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7060,
             Id = 638011,
-            Name = "Obviously (Hard Achievement)" // TODO:
+            Name = "She's Out of My League"
         )
     ),
     Song(
@@ -1605,7 +1605,7 @@ SONG_DETAILS = [
                 Phrases = 95,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638015,
-                    Name = "These Words (Phrase Achievement)" // TODO:
+                    Name = "With Dead Poets and Drum Machines"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1626,12 +1626,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7610,
             Id = 638013,
-            Name = "These Words (Easy Achievement)" // TODO:
+            Name = "No Hyperbole to Hide Behind"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7070,
             Id = 638014,
-            Name = "These Words (Hard Achievement)" // TODO:
+            Name = "Clever Rhymes, See Ya Later"
         )
     ),
     Song(
@@ -1676,7 +1676,7 @@ SONG_DETAILS = [
                 Phrases = 130,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638018,
-                    Name = "Roses (Phrase Achievement)" // TODO:
+                    Name = "You'd Need a Golden Calculator to Divide"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1700,12 +1700,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6020,
             Id = 638016,
-            Name = "Roses (Easy Achievement)" // TODO:
+            Name = "Mighty Fine Only Got You Somewhere Half the Time"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5480,
             Id = 638017,
-            Name = "Roses (Hard Achievement)" // TODO:
+            Name = "Roses Really Smell Like Poo-Poo-Poo"
         )
     ),
     Song(
@@ -1753,7 +1753,7 @@ SONG_DETAILS = [
                 Phrases = 73,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638021,
-                    Name = "Let Me Entertain You (Phrase Achievement)" // TODO:
+                    Name = "Look Me up in the Yellow Pages"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1774,12 +1774,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6480,
             Id = 638019,
-            Name = "Let Me Entertain You (Easy Achievement)" // TODO:
+            Name = "I'm a Burning Effigy"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5940,
             Id = 638020,
-            Name = "Let Me Entertain You (Hard Achievement)" // TODO:
+            Name = "Separate Your Right from Wrongs"
         )
     ),
     Song(
@@ -1824,7 +1824,7 @@ SONG_DETAILS = [
                 Phrases = 63,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638024,
-                    Name = "Kids (Robbie) (Phrase Achievement)" // TODO:
+                    Name = "Me Smoke Heavy Tar"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1847,7 +1847,7 @@ SONG_DETAILS = [
                 Phrases = 56,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638025,
-                    Name = "Kids (Kylie) (Phrase Achievement)" // TODO:
+                    Name = "Me No Bubblicious"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1868,12 +1868,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6490,
             Id = 638022,
-            Name = "Kids (Easy Achievement)" // TODO:
+            Name = "I've Been Dropping Beats Since Back in Black"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5950,
             Id = 638023,
-            Name = "Kids (Hard Achievement)" // TODO:
+            Name = "Take a Ride on My 12-Cylinder Symphony"
         )
     ),
     Song(
@@ -1913,7 +1913,7 @@ SONG_DETAILS = [
                 Phrases = 67,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638028,
-                    Name = "Father And Son (Phrase Achievement)" // TODO:
+                    Name = "Think of Everything You've Got"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -1934,12 +1934,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6500,
             Id = 638026,
-            Name = "Father And Son (Easy Achievement)" // TODO:
+            Name = "You're Still Young, That's Your Fault"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5960,
             Id = 638027,
-            Name = "Father And Son (Hard Achievement)" // TODO:
+            Name = "Look at Me, I Am Old, but I'm Happy"
         )
     ),
     Song(
@@ -1979,7 +1979,7 @@ SONG_DETAILS = [
                 Phrases = 59,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638031,
-                    Name = "We Are Family (Phrase Achievement)" // TODO:
+                    Name = "High Hopes We Have for the Future"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2000,12 +2000,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6960,
             Id = 638029,
-            Name = "We Are Family (Easy Achievement)" // TODO:
+            Name = "We Flock Just like Birds of a Feather"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6420,
             Id = 638030,
-            Name = "We Are Family (Hard Achievement)" // TODO:
+            Name = "We're Giving Love in a Family Dose"
         )
     ),
     Song(
@@ -2049,7 +2049,7 @@ SONG_DETAILS = [
                 Phrases = 36,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638034,
-                    Name = "Born To Be Wild (Phrase Achievement)" // TODO:
+                    Name = "We Can Climb So High, I Never Wanna Die"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2070,12 +2070,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7440,
             Id = 638032,
-            Name = "Born To Be Wild (Easy Achievement)" // TODO:
+            Name = "Get Your Motor Runnin'"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6900,
             Id = 638033,
-            Name = "Born To Be Wild (Hard Achievement)" // TODO:
+            Name = "Heavy Metal Thunder"
         )
     ),
     Song(
@@ -2122,7 +2122,7 @@ SONG_DETAILS = [
                 Phrases = 37,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638037,
-                    Name = "It's Not Unusual (Phrase Achievement)" // TODO:
+                    Name = "It Happens Every Day, No Matter What You Say"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2140,12 +2140,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6970,
             Id = 638035,
-            Name = "It's Not Unusual (Easy Achievement)" // TODO:
+            Name = "Why Can't This Crazy Love Be Mine?"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6430,
             Id = 638036,
-            Name = "It's Not Unusual (Hard Achievement)" // TODO:
+            Name = "I Wanna Die"
         )
     ),
     Song(
@@ -2165,7 +2165,7 @@ SONG_DETAILS = [
                 Phrases = 69,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638047,
-                    Name = "Das Spiel (Phrase Achievement)" // TODO:
+                    Name = "Dass du Fast Verbrennst Unter Meiner Hand"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2186,12 +2186,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6180,
             Id = 634537,
-            Name = "Das Spiel (Easy Achievement)" // TODO:
+            Name = "Nur Zwischen Den Stühlen"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5640,
             Id = 638046,
-            Name = "Das Spiel (Hard Achievement)" // TODO:
+            Name = "Dass Es Dich So Trifft, Hab' Ich Nicht Gewusst"
         )
     ),
     Song(
@@ -2211,7 +2211,7 @@ SONG_DETAILS = [
                 Phrases = 104,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638050,
-                    Name = "Geboren (Phrase Achievement)" // TODO:
+                    Name = "Fechtet's an und Rechnet Ab"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2232,12 +2232,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638048,
-            Name = "Geboren (Easy Achievement)" // TODO:
+            Name = "Und Das Weißt du Auch"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5780,
             Id = 638049,
-            Name = "Geboren (Hard Achievement)" // TODO:
+            Name = "Wo Kommen Wir Her?"
         )
     ),
     Song(
@@ -2257,7 +2257,7 @@ SONG_DETAILS = [
                 Phrases = 79,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638053,
-                    Name = "Alles An Dir (Phrase Achievement)" // TODO:
+                    Name = "Du Mich Siehst und Mir Vergibst"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2278,12 +2278,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638051,
-            Name = "Alles An Dir (Easy Achievement)" // TODO:
+            Name = "Ich Schließe Die Augen und Weiß, Wo du Bist"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5790,
             Id = 638052,
-            Name = "Alles An Dir (Hard Achievement)" // TODO:
+            Name = "Ich Kann Es Fühlen, Muß Es Nicht Sehn"
         )
     ),
     Song(
@@ -2303,7 +2303,7 @@ SONG_DETAILS = [
                 Phrases = 62,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638056,
-                    Name = "Angel Of Berlin (Phrase Achievement)" // TODO:
+                    Name = "You've Been So Close"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2324,12 +2324,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6170,
             Id = 638054,
-            Name = "Angel Of Berlin (Easy Achievement)" // TODO:
+            Name = "Caught up in the Mist Within Myself"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5630,
             Id = 638055,
-            Name = "Angel Of Berlin (Hard Achievement)" // TODO:
+            Name = "So Let Me Be a Better Man This Time"
         )
     ),
     Song(
@@ -2349,7 +2349,7 @@ SONG_DETAILS = [
                 Phrases = 114,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638059,
-                    Name = "Abenteuerland (Phrase Achievement)" // TODO:
+                    Name = "Trau Dich Nur Zu Spinnen, Es Liegt in Deiner Hand"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2370,12 +2370,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7460,
             Id = 638057,
-            Name = "Abenteuerland (Easy Achievement)" // TODO:
+            Name = "Die Batterien Sind Leer"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6920,
             Id = 638058,
-            Name = "Abenteuerland (Hard Achievement)" // TODO:
+            Name = "Der Eintritt Kostet Den Verstand"
         )
     ),
     Song(
@@ -2395,7 +2395,7 @@ SONG_DETAILS = [
                 Phrases = 55,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638062,
-                    Name = "Supergirl (Phrase Achievement)" // TODO:
+                    Name = "She's Sowin' Seeds, She's Burnin' Trees"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2416,12 +2416,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638060,
-            Name = "Supergirl (Easy Achievement)" // TODO:
+            Name = "You Can See in Her Eyes That No One Is Her Chain"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5800,
             Id = 638061,
-            Name = "Supergirl (Hard Achievement)" // TODO:
+            Name = "She'd Laugh the Night Time Into Day"
         )
     ),
     Song(
@@ -2441,7 +2441,7 @@ SONG_DETAILS = [
                 Phrases = 81,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638065,
-                    Name = "Willkommen (Phrase Achievement)" // TODO:
+                    Name = "Sie Werden Uns Nicht Finden"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2462,12 +2462,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 638063,
-            Name = "Willkommen (Easy Achievement)" // TODO:
+            Name = "Sie Werden Uns Nicht Finden, Geht Die Welt Auch Unter"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6260,
             Id = 638064,
-            Name = "Willkommen (Hard Achievement)" // TODO:
+            Name = "Selbst Im Keller Hab'n Die Ratten Sich Erhängt"
         )
     ),
     Song(
@@ -2487,7 +2487,7 @@ SONG_DETAILS = [
                 Phrases = 65,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638068,
-                    Name = "Canzone D'Amore (Phrase Achievement)" // TODO:
+                    Name = "Senti Il Mondo Che Non Grida Più"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2508,12 +2508,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638066,
-            Name = "Canzone D'Amore (Easy Achievement)" // TODO:
+            Name = "Amore Mio, Scrivo per Te Una Canzone"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5790,
             Id = 638067,
-            Name = "Canzone D'Amore (Hard Achievement)" // TODO:
+            Name = "Voglio Pensare Un Po' a Te"
         )
     ),
     Song(
@@ -2533,7 +2533,7 @@ SONG_DETAILS = [
                 Phrases = 70,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638071,
-                    Name = "Non È Per Sempre (Phrase Achievement)" // TODO:
+                    Name = "Ogni Segnale Che Ti Può Cambiare"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2554,12 +2554,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6980,
             Id = 638069,
-            Name = "Non È Per Sempre (Easy Achievement)" // TODO:
+            Name = "Invece Resti Uguale per L'Eternità"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6440,
             Id = 638070,
-            Name = "Non È Per Sempre (Hard Achievement)" // TODO:
+            Name = "So Che Hai Fame"
         )
     ),
     Song(
@@ -2579,7 +2579,7 @@ SONG_DETAILS = [
                 Phrases = 103,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638074,
-                    Name = "Oggi Sono Io (Phrase Achievement)" // TODO:
+                    Name = "E Domani Poi Ti Rivedo Ancora"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2600,12 +2600,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7600,
             Id = 638072,
-            Name = "Oggi Sono Io (Easy Achievement)" // TODO:
+            Name = "O Resterà Soltanto Un'Altra Fragile Illusione"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7060,
             Id = 638073,
-            Name = "Oggi Sono Io (Hard Achievement)" // TODO:
+            Name = "Come Vorrei Poter Parlare Senza Preoccuparmi"
         )
     ),
     Song(
@@ -2625,7 +2625,7 @@ SONG_DETAILS = [
                 Phrases = 77,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638077,
-                    Name = "Da Grande (Phrase Achievement)" // TODO:
+                    Name = "I Sogni Son Come Le Stelle Ti Sembran Vicine"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2646,12 +2646,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6810,
             Id = 638075,
-            Name = "Da Grande (Easy Achievement)" // TODO:
+            Name = "In Quel Viaggio Nel Mio Mondo"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6270,
             Id = 638076,
-            Name = "Da Grande (Hard Achievement)" // TODO:
+            Name = "Ore Che Passano Lente E Non Hanno Mai Fine"
         )
     ),
     Song(
@@ -2671,7 +2671,7 @@ SONG_DETAILS = [
                 Phrases = 87,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638080,
-                    Name = "Convivendo (Phrase Achievement)" // TODO:
+                    Name = "Perché Quello Che Noi Abbiamo Dentro è Grande"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2692,12 +2692,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6490,
             Id = 638078,
-            Name = "Convivendo (Easy Achievement)" // TODO:
+            Name = "In Una Bugia C'è la Verità Di Vivere"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5950,
             Id = 638079,
-            Name = "Convivendo (Hard Achievement)" // TODO:
+            Name = "Fanno Di Me Fanno Di Te la Fantasia"
         )
     ),
     Song(
@@ -2717,7 +2717,7 @@ SONG_DETAILS = [
                 Phrases = 114,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638083,
-                    Name = "Che Farò (Phrase Achievement)" // TODO:
+                    Name = "Vivo in Fondo Ogni Giorno Come Se Fosse L'Ultimo"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2738,12 +2738,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6960,
             Id = 638081,
-            Name = "Che Farò (Easy Achievement)" // TODO:
+            Name = "Il Buio Ti Spaventa e Vuoi Fuggire"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6420,
             Id = 638082,
-            Name = "Che Farò (Hard Achievement)" // TODO:
+            Name = "\"Ho Paura a Innamorarmi\""
         )
     ),
     Song(
@@ -2763,7 +2763,7 @@ SONG_DETAILS = [
                 Phrases = 85,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638086,
-                    Name = "Luce (Phrase Achievement)" // TODO:
+                    Name = "Sui Tramonti Della Mia Terra"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2784,12 +2784,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638084,
-            Name = "Luce (Easy Achievement)" // TODO:
+            Name = "Come Il Vento Fra Gli Alberi"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5780,
             Id = 638085,
-            Name = "Luce (Hard Achievement)" // TODO:
+            Name = "Come Il Cielo Con la Sua Terra"
         )
     ),
     Song(
@@ -2809,7 +2809,7 @@ SONG_DETAILS = [
                 Phrases = 86,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638089,
-                    Name = "Meravigliosa (Phrase Achievement)" // TODO:
+                    Name = "Ho Capito Adesso Che la Luna Non Si Lascia Prendere"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2830,12 +2830,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6020,
             Id = 638087,
-            Name = "Meravigliosa (Easy Achievement)" // TODO:
+            Name = "Ho Tirato Troppo la Corda e Non Perdonerai"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5480,
             Id = 638088,
-            Name = "Meravigliosa (Hard Achievement)" // TODO:
+            Name = "Guardo in Faccio la Realtà"
         )
     ),
     Song(
@@ -2854,7 +2854,7 @@ SONG_DETAILS = [
                 Phrases = 53,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638092,
-                    Name = "Le Ore Piccole (Phrase Achievement)" // TODO:
+                    Name = "Resto Senza Orgoglio"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2872,12 +2872,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6500,
             Id = 638090,
-            Name = "Le Ore Piccole (Easy Achievement)" // TODO:
+            Name = "Finalmente Ho Il Tempo Che Mi Serve"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5960,
             Id = 638091,
-            Name = "Le Ore Piccole (Hard Achievement)" // TODO:
+            Name = "Ho Ripreso la Routine Di Sempre"
         )
     ),
     Song(
@@ -2897,7 +2897,7 @@ SONG_DETAILS = [
                 Phrases = 75,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638095,
-                    Name = "Magnolia (Phrase Achievement)" // TODO:
+                    Name = "Fino Alla Fine"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2918,17 +2918,17 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 638093,
-            Name = "Magnolia (Easy Achievement)" // TODO:
+            Name = "Mi Piace Quel Tuo Senso Pratico"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6260,
             Id = 638094,
-            Name = "Magnolia (Hard Achievement)" // TODO:
+            Name = "Pioggia Io Sarò per Toglierti la Sete"
         )
     ),
     Song(
         Title = "A Modo Mio",
-        Artist =  "Paoloa & Chiara",
+        Artist =  "Paola & Chiara",
         Length = 11791,
         ShortLength = 6657,
         Ids = [
@@ -2944,7 +2944,7 @@ SONG_DETAILS = [
                 Phrases = 37,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638098,
-                    Name = "A Modo Mio (Paola) (Phrase Achievement)" // TODO:
+                    Name = "Non Ti Cercherò Da Ora in Poi"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2967,7 +2967,7 @@ SONG_DETAILS = [
                 Phrases = 50,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638099,
-                    Name = "A Modo Mio (Chiara) (Phrase Achievement)" // TODO:
+                    Name = "Non è Un Addio, Non è la Fine"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -2988,12 +2988,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7440,
             Id = 638096,
-            Name = "A Modo Mio (Easy Achievement)" // TODO:
+            Name = "Nel Silenzio Io Ho Sentito Te"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6900,
             Id = 638097,
-            Name = "A Modo Mio (Hard Achievement)" // TODO:
+            Name = "Troverò la Mia Libertà Ad Ogni Costo"
         )
     ),
     Song(
@@ -3013,7 +3013,7 @@ SONG_DETAILS = [
                 Phrases = 76,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638102,
-                    Name = "Tutti I Miei Sbagli (Phrase Achievement)" // TODO:
+                    Name = "Il Tempo Reale Sei Tu"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3034,12 +3034,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6970,
             Id = 638100,
-            Name = "Tutti I Miei Sbagli (Easy Achievement)" // TODO:
+            Name = "Ammazzarmi e Ricominciare"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6430,
             Id = 638101,
-            Name = "Tutti I Miei Sbagli (Hard Achievement)" // TODO:
+            Name = "Le Parole Su Di Noi Si Dissolvono Così"
         )
     ),
     Song(
@@ -3059,7 +3059,7 @@ SONG_DETAILS = [
                 Phrases = 84,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638105,
-                    Name = "Sere Nere (Phrase Achievement)" // TODO:
+                    Name = "Ho Combattuto Il Silenzio Parlandogli Addosso"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3080,12 +3080,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7450,
             Id = 638103,
-            Name = "Sere Nere (Easy Achievement)" // TODO:
+            Name = "Passa Distratta la Notizia Di Noi Due"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6910,
             Id = 638104,
-            Name = "Sere Nere (Hard Achievement)" // TODO:
+            Name = "Ma Mi Distrae la Pubblicità"
         )
     ),
     Song(
@@ -3105,7 +3105,7 @@ SONG_DETAILS = [
                 Phrases = 71,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638108,
-                    Name = "Funzioni Primarie (Phrase Achievement)" // TODO:
+                    Name = "E i Dottori Non Sanno Che Fare"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3126,12 +3126,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7460,
             Id = 638106,
-            Name = "Funzioni Primarie (Easy Achievement)" // TODO:
+            Name = "Riscuoti L'Assicurazione"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6920,
             Id = 638107,
-            Name = "Funzioni Primarie (Hard Achievement)" // TODO:
+            Name = "MI Conforta Credere"
         )
     ),
     Song(
@@ -3151,7 +3151,7 @@ SONG_DETAILS = [
                 Phrases = 76,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638111,
-                    Name = "Baila (Phrase Achievement)" // TODO:
+                    Name = "Sotto Questa Luna Piena"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3172,12 +3172,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6480,
             Id = 638109,
-            Name = "Baila (Easy Achievement)" // TODO:
+            Name = "You've Got to Have Chaos Burnin' in You"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5940,
             Id = 638110,
-            Name = "Baila (Hard Achievement)" // TODO:
+            Name = "A Scandal in the Night"
         )
     ),
     Song(
@@ -3197,7 +3197,7 @@ SONG_DETAILS = [
                 Phrases = 81,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638114,
-                    Name = "Il Grande Baboomba (Phrase Achievement)" // TODO:
+                    Name = "Sono Un Fenomeno e Sai Perchè"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3218,12 +3218,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7610,
             Id = 638112,
-            Name = "Il Grande Baboomba (Easy Achievement)" // TODO:
+            Name = "Che Devo Fare Brutta Figura"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7070,
             Id = 638113,
-            Name = "Il Grande Baboomba (Hard Achievement)" // TODO:
+            Name = "C'Ho Una Calamita per la Sfiga"
         )
     ),
     Song(
@@ -3243,7 +3243,7 @@ SONG_DETAILS = [
                 Phrases = 95,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638117,
-                    Name = "El Universo Sobre Mi (Phrase Achievement)" // TODO:
+                    Name = "Sólo Queda Una Vela"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3264,12 +3264,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6960,
             Id = 638115,
-            Name = "El Universo Sobre Mi (Easy Achievement)" // TODO:
+            Name = "Ya Se Van Los Invitados"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6420,
             Id = 638116,
-            Name = "El Universo Sobre Mi (Hard Achievement)" // TODO:
+            Name = "Que Estoy Sola en Medio de Un Montón de Gente"
         )
     ),
     Song(
@@ -3289,7 +3289,7 @@ SONG_DETAILS = [
                 Phrases = 62,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638120,
-                    Name = "Sin Ti No Soy Nada (Phrase Achievement)" // TODO:
+                    Name = "Las Noches de Juerga Se Vuelven Amargas"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3310,12 +3310,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7610,
             Id = 638118,
-            Name = "Sin Ti No Soy Nada (Easy Achievement)" // TODO:
+            Name = "Mi Mundo Es Pequeño Y Mi Corazón Pedacitos de Hielo"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7070,
             Id = 638119,
-            Name = "Sin Ti No Soy Nada (Hard Achievement)" // TODO:
+            Name = "En Lo Más Cierto Y Profundo Del Alma"
         )
     ),
     Song(
@@ -3336,7 +3336,7 @@ SONG_DETAILS = [
                 Phrases = 80,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638123,
-                    Name = "Estoy Por Ti (Alberto) (Phrase Achievement)" // TODO:
+                    Name = "Citandonos a Ciegas en Un Viejo Hotel"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3359,7 +3359,7 @@ SONG_DETAILS = [
                 Phrases = 86,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638124,
-                    Name = "Estoy Por Ti (Cristina) (Phrase Achievement)" // TODO:
+                    Name = "Sin Nombre, Sin Pasado Y Sin Querer Saber"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3380,12 +3380,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638121,
-            Name = "Estoy Por Ti (Easy Achievement)" // TODO:
+            Name = "Hoy Voy a Ir Al Grano Te Voy a Meter Mano"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5780,
             Id = 638122,
-            Name = "Estoy Por Ti (Hard Achievement)" // TODO:
+            Name = "Sesenta Y Nueve Formas de Pasarlo Bien"
         )
     ),
     Song(
@@ -3406,7 +3406,7 @@ SONG_DETAILS = [
                 Phrases = 61,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638127,
-                    Name = "Cuando Zarpa El Amor (Ángeles) (Phrase Achievement)" // TODO:
+                    Name = "¿Por Qué Voy a Mentir?"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3429,7 +3429,7 @@ SONG_DETAILS = [
                 Phrases = 61,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638128,
-                    Name = "Cuando Zarpa El Amor (Dionisio) (Phrase Achievement)" // TODO:
+                    Name = "Estoy Muerto en Vida Si No Estás Aquí"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3450,12 +3450,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6660,
             Id = 638125,
-            Name = "Cuando Zarpa El Amor (Easy Achievement)" // TODO:
+            Name = "Dime Que Sientes Lo Mismo Que Yo"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6120,
             Id = 638126,
-            Name = "Cuando Zarpa El Amor (Hard Achievement)" // TODO:
+            Name = "No Podemos Hacer Nada Por Cambiar El Rumbo Que Marcó"
         )
     ),
     Song(
@@ -3475,7 +3475,7 @@ SONG_DETAILS = [
                 Phrases = 143,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638131,
-                    Name = "Bulería (Phrase Achievement)" // TODO:
+                    Name = "Quiero Ser Tu Calma Y Tempestad"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3496,12 +3496,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 638129,
-            Name = "Bulería (Easy Achievement)" // TODO:
+            Name = "Ay Virgencita Del Cielo, Como la Quiero"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6260,
             Id = 638130,
-            Name = "Bulería (Hard Achievement)" // TODO:
+            Name = "Ay Tienes El Embrujo de la Luna"
         )
     ),
     Song(
@@ -3521,7 +3521,7 @@ SONG_DETAILS = [
                 Phrases = 113,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638134,
-                    Name = "Camina Y Ven (Phrase Achievement)" // TODO:
+                    Name = "El Tiempo Se Nos Va Y Nunca Volverá"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3542,12 +3542,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7290,
             Id = 638132,
-            Name = "Camina Y Ven (Easy Achievement)" // TODO:
+            Name = "Perdiendo Vuelo Entre El Cielo Y Tus Ojos"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6750,
             Id = 638133,
-            Name = "Camina Y Ven (Hard Achievement)" // TODO:
+            Name = "Contando Estrellas Al Amanecer"
         )
     ),
     Song(
@@ -3567,7 +3567,7 @@ SONG_DETAILS = [
                 Phrases = 105,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638137,
-                    Name = "Búscate Un Hombre Que Te Quiera (Phrase Achievement)" // TODO:
+                    Name = "Miramé No Ves Que Soy Flamenco"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3588,12 +3588,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6500,
             Id = 638135,
-            Name = "Búscate Un Hombre Que Te Quiera (Easy Achievement)" // TODO:
+            Name = "Ya Tengo Echa la Maleta"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5960,
             Id = 638136,
-            Name = "Búscate Un Hombre Que Te Quiera (Hard Achievement)" // TODO:
+            Name = "Yo Te Juro Que Te Adoro"
         )
     ),
     Song(
@@ -3613,7 +3613,7 @@ SONG_DETAILS = [
                 Phrases = 139,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638140,
-                    Name = "Una Noche Con Arte (Phrase Achievement)" // TODO:
+                    Name = "Quiero Cantarte Bajito Al O'Do Canciones de Amor"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3634,12 +3634,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7300,
             Id = 638138,
-            Name = "Una Noche Con Arte (Easy Achievement)" // TODO:
+            Name = "Y El 14 de Febrero Para Mí Nunca Existió"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6760,
             Id = 638139,
-            Name = "Una Noche Con Arte (Hard Achievement)" // TODO:
+            Name = "No No No No No No Voy a Devorarte"
         )
     ),
     Song(
@@ -3659,7 +3659,7 @@ SONG_DETAILS = [
                 Phrases = 75,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638143,
-                    Name = "Que yo no lo Sabía (Phrase Achievement)" // TODO:
+                    Name = "Todo Es Magia, Todo Es Arte"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3680,12 +3680,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6170,
             Id = 638141,
-            Name = "Que yo no lo Sabía (Easy Achievement)" // TODO:
+            Name = "Inundarías Todo Mi Ser de Alegría"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5630,
             Id = 638142,
-            Name = "Que yo no lo Sabía (Hard Achievement)" // TODO:
+            Name = "Eres Lo Más Bonito Que He Visto en Mi Vida"
         )
     ),
     Song(
@@ -3706,7 +3706,7 @@ SONG_DETAILS = [
                 Phrases = 65,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638146,
-                    Name = "Cuando Los Sapos Bailen Flamenco (Marilia) (Phrase Achievement)" // TODO:
+                    Name = "Me Alegra Tanto Oír Tu Voz Aunque Dormido"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3729,7 +3729,7 @@ SONG_DETAILS = [
                 Phrases = 35,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638147,
-                    Name = "Cuando Los Sapos Bailen Flamenco (Marta) (Phrase Achievement)" // TODO:
+                    Name = "Van a Cambiar Las Caras, Los Sueños, Los Días"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3750,12 +3750,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6650,
             Id = 638144,
-            Name = "Cuando Los Sapos Bailen Flamenco (Easy Achievement)" // TODO:
+            Name = "Como Un Vaso Después de Beber El Trago Más Dulce"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6110,
             Id = 638145,
-            Name = "Cuando Los Sapos Bailen Flamenco (Hard Achievement)" // TODO:
+            Name = "Prefiero Que Estés a Mi Lado Que No Tengas Nada"
         )
     ),
     Song(
@@ -3776,7 +3776,7 @@ SONG_DETAILS = [
                 Phrases = 62,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638150,
-                    Name = "Lo Echamos A Suertes (Marta) (Phrase Achievement)" // TODO:
+                    Name = "Porqué No Me Arreglé Para la Última Cita"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3799,7 +3799,7 @@ SONG_DETAILS = [
                 Phrases = 58,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638151,
-                    Name = "Lo Echamos A Suertes (Marilia) (Phrase Achievement)" // TODO:
+                    Name = "Porqué Ya No Es Mi Tipo"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3820,12 +3820,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6820,
             Id = 638148,
-            Name = "Cuando Los Sapos Bailen Flamenco (Easy Achievement)" // TODO:
+            Name = "Será Que Nuestra Vida Ya No Es Diferente"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6280,
             Id = 638149,
-            Name = "Cuando Los Sapos Bailen Flamenco (Hard Achievement)" // TODO:
+            Name = "Será Que la Rutina Ha Sido Mas Mas Fuerte"
         )
     ),
     Song(
@@ -3845,7 +3845,7 @@ SONG_DETAILS = [
                 Phrases = 65,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638154,
-                    Name = "La Culpa Fue Del Cha-Cha-Chá (Phrase Achievement)" // TODO:
+                    Name = "Yo Me Asomaba Al Balcón de Tu Escote"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3866,12 +3866,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6180,
             Id = 638152,
-            Name = "La Culpa Fue Del Cha-Cha-Chá (Easy Achievement)" // TODO:
+            Name = "Mientras Me Arrimaba a Tan Brava Mujer"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5640,
             Id = 638153,
-            Name = "La Culpa Fue Del Cha-Cha-Chá (Hard Achievement)" // TODO:
+            Name = "Entre Olés, Ovaciones Y Aclamaciones de Satisfacción"
         )
     ),
     Song(
@@ -3891,7 +3891,7 @@ SONG_DETAILS = [
                 Phrases = 61,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638157,
-                    Name = "Iberia Sumergida (Phrase Achievement)" // TODO:
+                    Name = "La Venganza Es Un Trasto Tan Inútil"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3912,12 +3912,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6970,
             Id = 638155,
-            Name = "Iberia Sumergida (Easy Achievement)" // TODO:
+            Name = "La Rabia Insolente de Mi Juventud"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6430,
             Id = 638156,
-            Name = "Iberia Sumergida (Hard Achievement)" // TODO:
+            Name = "La Ingenuidad Nos Absuelve de Equivocarnos"
         )
     ),
     Song(
@@ -3937,7 +3937,7 @@ SONG_DETAILS = [
                 Phrases = 53,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638160,
-                    Name = "Mar adentro (Phrase Achievement)" // TODO:
+                    Name = "Y Por Fin He Encontrado El Camino"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -3958,12 +3958,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7760,
             Id = 638158,
-            Name = "Mar adentro (Easy Achievement)" // TODO:
+            Name = "Ardía El Recuerdo en Mi Interior"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7220,
             Id = 638159,
-            Name = "Mar adentro (Hard Achievement)" // TODO:
+            Name = "La Tumba Que Sé Que Me Espera"
         )
     ),
     Song(
@@ -3983,7 +3983,7 @@ SONG_DETAILS = [
                 Phrases = 65,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638163,
-                    Name = "Te perdí (Phrase Achievement)" // TODO:
+                    Name = "Son Las Migajas de Tu Amor"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4004,12 +4004,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6810,
             Id = 638161,
-            Name = "Te perdí (Easy Achievement)" // TODO:
+            Name = "Dices Que Llevas Un Tiempo Dándole Vueltas"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6270,
             Id = 638162,
-            Name = "Te perdí (Hard Achievement)" // TODO:
+            Name = "No Sabes Si Yo Soy El Mismo O He Cambiado"
         )
     ),
     Song(
@@ -4029,7 +4029,7 @@ SONG_DETAILS = [
                 Phrases = 63,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638166,
-                    Name = "La Flaca (Phrase Achievement)" // TODO:
+                    Name = "Dice Que así El Hambre Engaña"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4050,12 +4050,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7280,
             Id = 638164,
-            Name = "La Flaca (Easy Achievement)" // TODO:
+            Name = "Yo Daría Lo Que Fuera"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6740,
             Id = 638165,
-            Name = "La Flaca (Hard Achievement)" // TODO:
+            Name = "Cien Libras de Piel Y Hueso, Cuarenta Kilos de Salsa"
         )
     ),
     Song(
@@ -4075,7 +4075,7 @@ SONG_DETAILS = [
                 Phrases = 80,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638169,
-                    Name = "Cadillac Solitario (Phrase Achievement)" // TODO:
+                    Name = "Me Han Atrapado Luces de Ciudad"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4096,12 +4096,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6640,
             Id = 638167,
-            Name = "Cadillac Solitario (Easy Achievement)" // TODO:
+            Name = "Siempre Quise Ir a L.A"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6100,
             Id = 638168,
-            Name = "Cadillac Solitario (Hard Achievement)" // TODO:
+            Name = "No Sé Que Aventuras Correré Sin Ti"
         )
     ),
     Song(
@@ -4121,7 +4121,7 @@ SONG_DETAILS = [
                 Phrases = 105,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638172,
-                    Name = "Caminando Por La Vida (Phrase Achievement)" // TODO:
+                    Name = "Se Me Van Solo' Lo' Pie'"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4142,12 +4142,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7450,
             Id = 638170,
-            Name = "Caminando Por La Vida (Easy Achievement)" // TODO:
+            Name = "Tengo Alergía en El Corazón"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6910,
             Id = 638171,
-            Name = "Caminando Por La Vida (Hard Achievement)" // TODO:
+            Name = "De Copiloto Llevo El Sol"
         )
     ),
     Song(
@@ -4167,7 +4167,7 @@ SONG_DETAILS = [
                 Phrases = 86,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638175,
-                    Name = "Con La Luna Llena (Phrase Achievement)" // TODO:
+                    Name = "Pa' Hacer To'vía Má' Bonito"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4188,12 +4188,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6480,
             Id = 638173,
-            Name = "Con La Luna Llena (Easy Achievement)" // TODO:
+            Name = "Sentado en Un Coche de Hielo Que Se Derrite Cada Amanecer"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5940,
             Id = 638174,
-            Name = "Con La Luna Llena (Hard Achievement)" // TODO:
+            Name = "Pedirte Que Me Enredes Hoy en Tu Pelo"
         )
     ),
     Song(
@@ -4213,7 +4213,7 @@ SONG_DETAILS = [
                 Phrases = 98,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638178,
-                    Name = "Hablando En Plata (Phrase Achievement)" // TODO:
+                    Name = "Me He Creído Lo Increíble"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4234,12 +4234,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7460,
             Id = 638176,
-            Name = "Hablando En Plata (Easy Achievement)" // TODO:
+            Name = "Subiendo Al Cielo, Bajando Al Moro"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6920,
             Id = 638177,
-            Name = "Hablando En Plata (Hard Achievement)" // TODO:
+            Name = "Me Burlé en la Cara de la Ironía"
         )
     ),
     Song(
@@ -4259,7 +4259,7 @@ SONG_DETAILS = [
                 Phrases = 62,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638181,
-                    Name = "Frío Sin Ti (Phrase Achievement)" // TODO:
+                    Name = "Es Que la Noche a Mí Me Quemaba"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4280,12 +4280,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638179,
-            Name = "Frío Sin Ti (Easy Achievement)" // TODO:
+            Name = "Lloraba la Madrugada"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5790,
             Id = 638180,
-            Name = "Frío Sin Ti (Hard Achievement)" // TODO:
+            Name = "La Tentación de Pecar Me Daba"
         )
     ),
     Song(
@@ -4305,7 +4305,7 @@ SONG_DETAILS = [
                 Phrases = 82,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638184,
-                    Name = "Noches de Bohemia (Phrase Achievement)" // TODO:
+                    Name = "Pero El Aire Me Trae Aromas de Recuerdo"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4326,12 +4326,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638182,
-            Name = "Noches de Bohemia (Easy Achievement)" // TODO:
+            Name = "¿Cómo Te Olvidaste de Eso?"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5800,
             Id = 638183,
-            Name = "Noches de Bohemia (Hard Achievement)" // TODO:
+            Name = "Graba' en Mi Pensamiento"
         )
     ),
     Song(
@@ -4352,7 +4352,7 @@ SONG_DETAILS = [
                 Phrases = 114,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638187,
-                    Name = "Ojú (Phrase Achievement)" // TODO:
+                    Name = "El Triunfo Manejado Por Los Hilos Del Mercado"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4376,12 +4376,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6490,
             Id = 638185,
-            Name = "Ojú (Easy Achievement)" // TODO:
+            Name = "¡Decimos No!"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5950,
             Id = 638186,
-            Name = "Ojú (Hard Achievement)" // TODO:
+            Name = "Corralito, Corralejo"
         )
     ),
     Song(
@@ -4401,7 +4401,7 @@ SONG_DETAILS = [
                 Phrases = 93,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638190,
-                    Name = "Dámelo Ya (Phrase Achievement)" // TODO:
+                    Name = "Que Me Mareas"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4422,12 +4422,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7140,
             Id = 638188,
-            Name = "Dámelo Ya (Easy Achievement)" // TODO:
+            Name = "Que Puntito Tiene la Noche"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6600,
             Id = 638189,
-            Name = "Dámelo Ya (Hard Achievement)" // TODO:
+            Name = "El Tiempo Vuela Y Se Va la Luna"
         )
     ),
     Song(
@@ -4447,7 +4447,7 @@ SONG_DETAILS = [
                 Phrases = 138,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638193,
-                    Name = "Tengo (Phrase Achievement)" // TODO:
+                    Name = "Y Si Llueve, Abre Tu Paragüas"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4468,12 +4468,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7600,
             Id = 638191,
-            Name = "Tengo (Easy Achievement)" // TODO:
+            Name = "Buscando la Primera Luz Del Alba"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7060,
             Id = 638192,
-            Name = "Tengo (Hard Achievement)" // TODO:
+            Name = "Para Que Ntiendas Que Nunca He Dejado de Quererte"
         )
     ),
     Song(
@@ -4493,7 +4493,7 @@ SONG_DETAILS = [
                 Phrases = 105,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638196,
-                    Name = "Idiota (Phrase Achievement)" // TODO:
+                    Name = "Te Lo Digo a la Cara"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4514,12 +4514,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6020,
             Id = 638194,
-            Name = "Idiota (Easy Achievement)" // TODO:
+            Name = "¡No Será Que Eres Un Cabezota!"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5480,
             Id = 638195,
-            Name = "Idiota (Hard Achievement)" // TODO:
+            Name = "¡No Será Que Eres Un Poco Idiota!"
         )
     ),
     Song(
@@ -4539,7 +4539,7 @@ SONG_DETAILS = [
                 Phrases = 50,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638199,
-                    Name = "Llevo Tu Voz (Phrase Achievement)" // TODO:
+                    Name = "El Cielo Está Lleno de Ti"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4560,12 +4560,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7440,
             Id = 638197,
-            Name = "Llevo Tu Voz (Easy Achievement)" // TODO:
+            Name = "Sigues Creciendo en Mí Jardín"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6900,
             Id = 638198,
-            Name = "Llevo Tu Voz (Hard Achievement)" // TODO:
+            Name = "Sé Rescatar Toda Tu Piel"
         )
     ),
     Song(
@@ -4585,7 +4585,7 @@ SONG_DETAILS = [
                 Phrases = 127,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638202,
-                    Name = "Eres Un Enfermo (Phrase Achievement)" // TODO:
+                    Name = "Con El Disco Duro, la Pantalla Y El Ratón"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4606,12 +4606,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6980,
             Id = 638200,
-            Name = "Eres Un Enfermo (Easy Achievement)" // TODO:
+            Name = "Te Salen Más Baratas Las Mujeres Del PC"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6440,
             Id = 638201,
-            Name = "Eres Un Enfermo (Hard Achievement)" // TODO:
+            Name = "Uve Doble Uve Tías Güenas Punto Com"
         )
     ),
     Song(
@@ -4631,7 +4631,7 @@ SONG_DETAILS = [
                 Phrases = 101,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638205,
-                    Name = "Sway (Phrase Achievement)" // TODO:
+                    Name = "Don't Let Me Drown"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4652,12 +4652,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6650,
             Id = 638203,
-            Name = "Sway (Easy Achievement)" // TODO:
+            Name = "I Fall Into an Ocean of You"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6110,
             Id = 638204,
-            Name = "Sway (Hard Achievement)" // TODO:
+            Name = "Why Everything's Turned Inside Out"
         )
     ),
     Song(
@@ -4677,7 +4677,7 @@ SONG_DETAILS = [
                 Phrases = 74,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638208,
-                    Name = "Born To Try (Phrase Achievement)" // TODO:
+                    Name = "Sometimes You've Got to Sacrifice the Things You Like"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4698,12 +4698,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7290,
             Id = 638206,
-            Name = "Born To Try (Easy Achievement)" // TODO:
+            Name = "Protected from the Walls of Love"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6750,
             Id = 638207,
-            Name = "Born To Try (Hard Achievement)" // TODO:
+            Name = "Remove the Clouds, Look at the Bigger Picture"
         )
     ),
     Song(
@@ -4723,7 +4723,7 @@ SONG_DETAILS = [
                 Phrases = 70,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638211,
-                    Name = "It's Too Late (Phrase Achievement)" // TODO:
+                    Name = "Ride On, Ride 'Till Early Morning Turn"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4744,12 +4744,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6640,
             Id = 638209,
-            Name = "It's Too Late (Easy Achievement)" // TODO:
+            Name = "Monday Morning, Hesitate"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6100,
             Id = 638210,
-            Name = "It's Too Late (Hard Achievement)" // TODO:
+            Name = "Tuesday Evening, Pack My Bags"
         )
     ),
     Song(
@@ -4769,7 +4769,7 @@ SONG_DETAILS = [
                 Phrases = 64,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638214,
-                    Name = "New Sensation (Phrase Achievement)" // TODO:
+                    Name = "Dream, Baby, Dream"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4790,12 +4790,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6170,
             Id = 638212,
-            Name = "New Sensation (Easy Achievement)" // TODO:
+            Name = "Live, Baby, Live"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5630,
             Id = 638213,
-            Name = "New Sensation (Hard Achievement)" // TODO:
+            Name = "Sleep, Baby, Sleep"
         )
     ),
     Song(
@@ -4815,7 +4815,7 @@ SONG_DETAILS = [
                 Phrases = 108,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638217,
-                    Name = "Scar (Phrase Achievement)" // TODO:
+                    Name = "Did You Think We'd All Dream the Same?"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4836,12 +4836,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6660,
             Id = 638215,
-            Name = "Scar (Easy Achievement)" // TODO:
+            Name = "Doesn't That Sound Familiar?"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6120,
             Id = 638216,
-            Name = "Scar (Hard Achievement)" // TODO:
+            Name = "Doesn't That Hit Too Close to Home?"
         )
     ),
     Song(
@@ -4861,7 +4861,7 @@ SONG_DETAILS = [
                 Phrases = 80,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638220,
-                    Name = "To The Moon And Back (Phrase Achievement)" // TODO:
+                    Name = "If Love Was Red, Then She Was Color Blind"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4882,12 +4882,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7300,
             Id = 638218,
-            Name = "To The Moon And Back (Easy Achievement)" // TODO:
+            Name = "She Packs Her Bags for Outer Space"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6760,
             Id = 638219,
-            Name = "To The Moon And Back (Hard Achievement)" // TODO:
+            Name = "I've Got a Ticket for a World Where We Belong"
         )
     ),
     Song(
@@ -4907,7 +4907,7 @@ SONG_DETAILS = [
                 Phrases = 82,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638223,
-                    Name = "What About Me (Phrase Achievement)" // TODO:
+                    Name = "Sometimes I Wish for More than I've Got"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4928,12 +4928,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7760,
             Id = 638221,
-            Name = "What About Me (Easy Achievement)" // TODO:
+            Name = "I've Had Enough Now I Want My Share"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7220,
             Id = 638222,
-            Name = "What About Me (Hard Achievement)" // TODO:
+            Name = "You Just Take More than You Give"
         )
     ),
     Song(
@@ -4954,7 +4954,7 @@ SONG_DETAILS = [
                 Phrases = 51,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638226,
-                    Name = "My Boyfriend's Back (Lucy) (Phrase Achievement)" // TODO:
+                    Name = "He's Gonna Save My Reputation"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4977,7 +4977,7 @@ SONG_DETAILS = [
                 Phrases = 37,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638227,
-                    Name = "My Boyfriend's Back (The Band) (Phrase Achievement)" // TODO:
+                    Name = "If I Were You I'd Take a Permanent Vacation"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -4998,12 +4998,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6180,
             Id = 638224,
-            Name = "My Boyfriend's Back (Easy Achievement)" // TODO:
+            Name = "You've Been Spreading Lies That I Was Untrue"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5640,
             Id = 638225,
-            Name = "My Boyfriend's Back (Hard Achievement)" // TODO:
+            Name = "You're a Big Man Now but He'll Cut You Down to Size"
         )
     ),
     Song(
@@ -5023,7 +5023,7 @@ SONG_DETAILS = [
                 Phrases = 48,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638230,
-                    Name = "The Sun Always Shines On TV (Phrase Achievement)" // TODO:
+                    Name = "I'm Drifting Gloomily Through Time"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5044,12 +5044,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7120,
             Id = 638228,
-            Name = "The Sun Always Shines On TV (Easy Achievement)" // TODO:
+            Name = "Nothing There to Ease the Pressure"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6580,
             Id = 638229,
-            Name = "The Sun Always Shines On TV (Hard Achievement)" // TODO:
+            Name = "All My Powers Waste Away"
         )
     ),
     Song(
@@ -5069,7 +5069,7 @@ SONG_DETAILS = [
                 Phrases = 100,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638233,
-                    Name = "Gal av lengsel (Phrase Achievement)" // TODO:
+                    Name = "Jeg Har Fått en Stemme Inne I Hodet Mitt"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5090,12 +5090,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638231,
-            Name = "Gal av lengsel (Easy Achievement)" // TODO:
+            Name = "Får Jeg Alltid Yndlingsplassen"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5780,
             Id = 638232,
-            Name = "Gal av lengsel (Hard Achievement)" // TODO:
+            Name = "Jeg Må Ikke Motsi Deg Hver Dag"
         )
     ),
     Song(
@@ -5115,7 +5115,7 @@ SONG_DETAILS = [
                 Phrases = 66,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638236,
-                    Name = "Girl In Oslo (Phrase Achievement)" // TODO:
+                    Name = "I Kiss Your Shoulder and Your Sleepy Head"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5136,12 +5136,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6650,
             Id = 638234,
-            Name = "Girl In Oslo (Easy Achievement)" // TODO:
+            Name = "Won't You Meet Me by the Station"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6110,
             Id = 638235,
-            Name = "Girl In Oslo (Hard Achievement)" // TODO:
+            Name = "Nothing Between You and Calvin Klein"
         )
     ),
     Song(
@@ -5161,7 +5161,7 @@ SONG_DETAILS = [
                 Phrases = 68,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638239,
-                    Name = "Wild At Heart (Phrase Achievement)" // TODO:
+                    Name = "People Say That I'm Not That Smart"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5182,12 +5182,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6500,
             Id = 638237,
-            Name = "Wild At Heart (Easy Achievement)" // TODO:
+            Name = "But I'm Standing on My Own Feet This Time"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5960,
             Id = 638238,
-            Name = "Wild At Heart (Hard Achievement)" // TODO:
+            Name = "People Say That I'm Not That Strong"
         )
     ),
     Song(
@@ -5207,7 +5207,7 @@ SONG_DETAILS = [
                 Phrases = 54,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638242,
-                    Name = "Lenge Leve Livet (Phrase Achievement)" // TODO:
+                    Name = "Våpen Blir Varme Mens Kroppe Blir Kalde"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5228,12 +5228,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7460,
             Id = 638240,
-            Name = "Lenge Leve Livet (Easy Achievement)" // TODO:
+            Name = "Himmel Og Helvete over OSs Alle"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6920,
             Id = 638241,
-            Name = "Lenge Leve Livet (Hard Achievement)" // TODO:
+            Name = "Hvor Mange Flere Martyrer Må Falle"
         )
     ),
     Song(
@@ -5253,7 +5253,7 @@ SONG_DETAILS = [
                 Phrases = 55,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638245,
-                    Name = "Splitter pine (Phrase Achievement)" // TODO:
+                    Name = "Noe Sier Meg at Jeg Er Helt Klar for Paradis"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5274,12 +5274,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6490,
             Id = 638243,
-            Name = "Splitter pine (Easy Achievement)" // TODO:
+            Name = "Det Er Deilig å Sløve I Skyggen"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5950,
             Id = 638244,
-            Name = "Splitter pine (Hard Achievement)" // TODO:
+            Name = "Store Høvding Skviser Litt Hardere"
         )
     ),
     Song(
@@ -5299,7 +5299,7 @@ SONG_DETAILS = [
                 Phrases = 92,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638248,
-                    Name = "På'an igjen (Phrase Achievement)" // TODO:
+                    Name = "Rock'n Roll Ble Til Vals"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5320,12 +5320,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6480,
             Id = 638246,
-            Name = "På'an igjen (Easy Achievement)" // TODO:
+            Name = "De Syns Livets Vei Skal være Sånn"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5940,
             Id = 638247,
-            Name = "På'an igjen (Hard Achievement)" // TODO:
+            Name = "\"Sammen Skal VI være Til Døden Skiller Kjære\""
         )
     ),
     Song(
@@ -5345,7 +5345,7 @@ SONG_DETAILS = [
                 Phrases = 42,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638251,
-                    Name = "Vi seiler vår egen sjø (Phrase Achievement)" // TODO:
+                    Name = "Drømmen Kan Ingen Ta Fra Oss"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5366,12 +5366,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6020,
             Id = 638249,
-            Name = "Vi seiler vår egen sjø (Easy Achievement)" // TODO:
+            Name = "Nå Kan Ingen Stanse Oss"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5480,
             Id = 638250,
-            Name = "Vi seiler vår egen sjø (Hard Achievement)" // TODO:
+            Name = "Her Er Det Plass Til en Skummel Banditt"
         )
     ),
     Song(
@@ -5391,7 +5391,7 @@ SONG_DETAILS = [
                 Phrases = 88,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638254,
-                    Name = "In The Air Tonight (Phrase Achievement)" // TODO:
+                    Name = "It's No Stranger to You and Me"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5412,12 +5412,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638252,
-            Name = "In The Air Tonight (Easy Achievement)" // TODO:
+            Name = "It's the First Time, the Last Time We Ever Met"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5790,
             Id = 638253,
-            Name = "In The Air Tonight (Hard Achievement)" // TODO:
+            Name = "It's All Been a Pack of Lies"
         )
     ),
     Song(
@@ -5437,7 +5437,7 @@ SONG_DETAILS = [
                 Phrases = 31,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638257,
-                    Name = "My Lullaby (Phrase Achievement)" // TODO:
+                    Name = "Ask Me When I Start to Weep"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5458,12 +5458,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7610,
             Id = 638255,
-            Name = "My Lullaby (Easy Achievement)" // TODO:
+            Name = "You Said Those Words That Made Me Cry"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7070,
             Id = 638256,
-            Name = "My Lullaby (Hard Achievement)" // TODO:
+            Name = "Was It My Fault They Lead You in the Wrong Direction?"
         )
     ),
     Song(
@@ -5484,7 +5484,7 @@ SONG_DETAILS = [
                 Phrases = 68,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638260,
-                    Name = "Loving You Girl (Phrase Achievement)" // TODO:
+                    Name = "This Picture of You and Me, Wasn't It Meant to Be"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5508,12 +5508,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7450,
             Id = 638258,
-            Name = "Loving You Girl (Easy Achievement)" // TODO:
+            Name = "Jump Into a Cab on Fifty-Ninth Street"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6910,
             Id = 638259,
-            Name = "Loving You Girl (Hard Achievement)" // TODO:
+            Name = "I'll Always Be Lost in You"
         )
     ),
     Song(
@@ -5534,7 +5534,7 @@ SONG_DETAILS = [
                 Phrases = 55,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638263,
-                    Name = "Sommerflørt (Phillip) (Phrase Achievement)" // TODO:
+                    Name = "I Verste Fall Sende Et Brev Til Deg"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5557,7 +5557,7 @@ SONG_DETAILS = [
                 Phrases = 41,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638264,
-                    Name = "Sommerflørt (Sandra) (Phrase Achievement)" // TODO:
+                    Name = "Så Jeg Venter at du Ringer Opp"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5578,12 +5578,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7440,
             Id = 638261,
-            Name = "Sommerflørt (Easy Achievement)" // TODO:
+            Name = "Jeg Vet du Ikke Har Glemt at Jeg Var Din Favoritt"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6900,
             Id = 638262,
-            Name = "Sommerflørt (Hard Achievement)" // TODO:
+            Name = "Du Sa: \"Kan du Følge Mæ Heim I Kvæld?\""
         )
     ),
     Song(
@@ -5603,7 +5603,7 @@ SONG_DETAILS = [
                 Phrases = 86,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638267,
-                    Name = "Ut Mot Havet (Phrase Achievement)" // TODO:
+                    Name = "Jeg Ser Et Bilde Av Et Ungt Og Lykkelig Par"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5624,12 +5624,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6980,
             Id = 638265,
-            Name = "Ut Mot Havet (Easy Achievement)" // TODO:
+            Name = "Du Lokker Meg Med Et Smil"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6440,
             Id = 638266,
-            Name = "Ut Mot Havet (Hard Achievement)" // TODO:
+            Name = "Der Drømmer Blir Sanne, Og Vinden Gir Svar"
         )
     ),
     Song(
@@ -5649,7 +5649,7 @@ SONG_DETAILS = [
                 Phrases = 56,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638270,
-                    Name = "Lukk opp din hjertedør (Phrase Achievement)" // TODO:
+                    Name = "Og Slipp Solen Inn"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5670,12 +5670,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7600,
             Id = 638268,
-            Name = "Lukk opp din hjertedør (Easy Achievement)" // TODO:
+            Name = "Lyse I Ditt Smil"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7060,
             Id = 638269,
-            Name = "Lukk opp din hjertedør (Hard Achievement)" // TODO:
+            Name = "Det Bor Et Smil I Alle Mennesker Når du Møter Dem"
         )
     ),
     Song(
@@ -5695,7 +5695,7 @@ SONG_DETAILS = [
                 Phrases = 44,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638273,
-                    Name = "Forelska i lærer'n (Phrase Achievement)" // TODO:
+                    Name = "Hun Sier \"Kom Tilbake Om Fire År\""
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5716,12 +5716,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7140,
             Id = 638271,
-            Name = "Forelska i lærer'n (Easy Achievement)" // TODO:
+            Name = "Hun Har Blå øYne ER Bestandig Glad"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6600,
             Id = 638272,
-            Name = "Forelska i lærer'n (Hard Achievement)" // TODO:
+            Name = "Jeg Sender Lapper Men Jeg Få'Kke No' Svar"
         )
     ),
     Song(
@@ -5741,7 +5741,7 @@ SONG_DETAILS = [
                 Phrases = 55,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638276,
-                    Name = "Sunday People (Phrase Achievement)" // TODO:
+                    Name = "Time to Settle Down and Have Some Kids"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5762,12 +5762,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6970,
             Id = 638274,
-            Name = "Sunday People (Easy Achievement)" // TODO:
+            Name = "Looks like Any Other Mum I Know"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6430,
             Id = 638275,
-            Name = "Sunday People (Hard Achievement)" // TODO:
+            Name = "Mother's Changing Lovers Every Day"
         )
     ),
     Song(
@@ -5787,7 +5787,7 @@ SONG_DETAILS = [
                 Phrases = 40,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638279,
-                    Name = "Cries Like A Baby (Phrase Achievement)" // TODO:
+                    Name = "I Want to Know Her Deepest Feelings"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5808,12 +5808,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6960,
             Id = 638277,
-            Name = "Cries Like A Baby (Easy Achievement)" // TODO:
+            Name = "She Makes No Plans for My Days"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6420,
             Id = 638278,
-            Name = "Cries Like A Baby (Hard Achievement)" // TODO:
+            Name = "She Says It's Best Not to Know"
         )
     ),
     Song(
@@ -5833,7 +5833,7 @@ SONG_DETAILS = [
                 Phrases = 72,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638282,
-                    Name = "Vil ha deg (Phrase Achievement)" // TODO:
+                    Name = "Som Stjerner I Natten, ET Lys Som Viser Vei"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5854,12 +5854,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7130,
             Id = 638280,
-            Name = "Vil ha deg (Easy Achievement)" // TODO:
+            Name = "Et Savn Ved Deg Hos Meg"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6590,
             Id = 638281,
-            Name = "Vil ha deg (Hard Achievement)" // TODO:
+            Name = "Snurrer Verden Rundt I Sirkler, Og Jeg Faller for Deg"
         )
     ),
     Song(
@@ -5879,7 +5879,7 @@ SONG_DETAILS = [
                 Phrases = 63,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638285,
-                    Name = "Never Let It Go (Phrase Achievement)" // TODO:
+                    Name = "Surrender to the Beat up and Down"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5900,12 +5900,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7140,
             Id = 638283,
-            Name = "Never Let It Go (Easy Achievement)" // TODO:
+            Name = "Forgetting All the Words of Advice"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6600,
             Id = 638284,
-            Name = "Never Let It Go (Hard Achievement)" // TODO:
+            Name = "We'll Be Reaching for the Top Tonight"
         )
     ),
     Song(
@@ -5925,7 +5925,7 @@ SONG_DETAILS = [
                 Phrases = 68,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638288,
-                    Name = "ABC (Phrase Achievement)" // TODO:
+                    Name = "Do-Re-MI-Fa-So-La, La-Ti-Do"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5946,12 +5946,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7600,
             Id = 638286,
-            Name = "ABC (Easy Achievement)" // TODO:
+            Name = "Du Är Den Bästa I Hela Klassen I Biologi"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7060,
             Id = 638287,
-            Name = "ABC (Hard Achievement)" // TODO:
+            Name = "Matematik, Tillsammans Är Vi Två"
         )
     ),
     Song(
@@ -5971,7 +5971,7 @@ SONG_DETAILS = [
                 Phrases = 57,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638291,
-                    Name = "Eloise (Phrase Achievement)" // TODO:
+                    Name = "För Mig Är du Den Enda"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -5992,12 +5992,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7610,
             Id = 638289,
-            Name = "Eloise (Easy Achievement)" // TODO:
+            Name = "När Jag Nu Ringer På, Öppnar du Då?"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7070,
             Id = 638290,
-            Name = "Eloise (Hard Achievement)" // TODO:
+            Name = "Jag Är Som en Boll I Ett Flipperspel"
         )
     ),
     Song(
@@ -6017,7 +6017,7 @@ SONG_DETAILS = [
                 Phrases = 91,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638294,
-                    Name = "Ooa hela natten (Phrase Achievement)" // TODO:
+                    Name = "Helt I Dina Händer, Ta Mig Dit du Vill"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6038,12 +6038,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6020,
             Id = 638292,
-            Name = "Ooa hela natten (Easy Achievement)" // TODO:
+            Name = "Skrämma Slag På Halva Stan"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5480,
             Id = 638293,
-            Name = "Ooa hela natten (Hard Achievement)" // TODO:
+            Name = "Hör du Ugglor I Mossen, Ja, Då Är Jag Där"
         )
     ),
     Song(
@@ -6063,7 +6063,7 @@ SONG_DETAILS = [
                 Phrases = 66,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638297,
-                    Name = "Kom hem (Phrase Achievement)" // TODO:
+                    Name = "Vi Glömmer Allt, Där Ute Är Det Så Kallt"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6084,12 +6084,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638295,
-            Name = "Kom hem (Easy Achievement)" // TODO:
+            Name = "Du Gav Mig Löften, du Gav Mig Svek"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5790,
             Id = 638296,
-            Name = "Kom hem (Hard Achievement)" // TODO:
+            Name = "Men Om du Stannar Kvar Och Ger Mig Chansen"
         )
     ),
     Song(
@@ -6109,7 +6109,7 @@ SONG_DETAILS = [
                 Phrases = 70,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638300,
-                    Name = "Fångad av en stormvind (Phrase Achievement)" // TODO:
+                    Name = "Utan Saknad Lämnar Jag Min Trygga Hamn"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6130,12 +6130,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6480,
             Id = 638298,
-            Name = "Fångad av en stormvind (Easy Achievement)" // TODO:
+            Name = "Plötsligt Står Jag I en Levande Orkan"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5940,
             Id = 638299,
-            Name = "Fångad av en stormvind (Hard Achievement)" // TODO:
+            Name = "För Stunder Som Har Flytt Kommer Aldrig Mer"
         )
     ),
     Song(
@@ -6155,7 +6155,7 @@ SONG_DETAILS = [
                 Phrases = 76,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638303,
-                    Name = "Never Be Afraid Again (Phrase Achievement)" // TODO:
+                    Name = "Stay for Silence, Stay for When"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6176,12 +6176,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6490,
             Id = 638301,
-            Name = "Never Be Afraid Again (Easy Achievement)" // TODO:
+            Name = "I Will Let You Take Me Down to Your Underworld"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5950,
             Id = 638302,
-            Name = "Never Be Afraid Again (Hard Achievement)" // TODO:
+            Name = "No Use to SOS, When You Know You're Gonna Drown"
         )
     ),
     Song(
@@ -6201,7 +6201,7 @@ SONG_DETAILS = [
                 Phrases = 74,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638306,
-                    Name = "Coming True (Phrase Achievement)" // TODO:
+                    Name = "Reaching to Embrace Me"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6222,12 +6222,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638304,
-            Name = "Coming True (Easy Achievement)" // TODO:
+            Name = "Tonight Must Be a Magic Night"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5780,
             Id = 638305,
-            Name = "Coming True (Hard Achievement)" // TODO:
+            Name = "Everytime You Smile at Me, Angels Walk on Through"
         )
     ),
     Song(
@@ -6247,7 +6247,7 @@ SONG_DETAILS = [
                 Phrases = 109,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638309,
-                    Name = "Money For Nothing (Phrase Achievement)" // TODO:
+                    Name = "I'm Not Made for Getting Paid for 9 to 5"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6268,12 +6268,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6500,
             Id = 638307,
-            Name = "Money For Nothing (Easy Achievement)" // TODO:
+            Name = "Stop Complaining 'Cause I'm Just Trying to Live My Life"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5960,
             Id = 638308,
-            Name = "Money For Nothing (Hard Achievement)" // TODO:
+            Name = "Messing Around with the Sound"
         )
     ),
     Song(
@@ -6293,7 +6293,7 @@ SONG_DETAILS = [
                 Phrases = 57,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638312,
-                    Name = "Listen To Your Heartbeat (Phrase Achievement)" // TODO:
+                    Name = "The Feeling Will Guide You"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6314,12 +6314,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7440,
             Id = 638310,
-            Name = "Listen To Your Heartbeat (Easy Achievement)" // TODO:
+            Name = "I Do Believe in the Two of Us"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6900,
             Id = 638311,
-            Name = "Listen To Your Heartbeat (Hard Achievement)" // TODO:
+            Name = "Follow Your Emotions"
         )
     ),
     Song(
@@ -6339,7 +6339,7 @@ SONG_DETAILS = [
                 Phrases = 90,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638315,
-                    Name = "Vi kan gunga (Phrase Achievement)" // TODO:
+                    Name = "Nr Knslor Svallar Med en Vldig Fart"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6360,12 +6360,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6960,
             Id = 638313,
-            Name = "Vi kan gunga (Easy Achievement)" // TODO:
+            Name = "God Morgon Vrlden Sg Vad Som Str P"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6420,
             Id = 638314,
-            Name = "Vi kan gunga (Hard Achievement)" // TODO:
+            Name = "Vill du Flja Med Mig Ut P Nya Ventyr"
         )
     ),
     Song(
@@ -6385,7 +6385,7 @@ SONG_DETAILS = [
                 Phrases = 60,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638318,
-                    Name = "Det gör ont (Phrase Achievement)" // TODO:
+                    Name = "De Sista Jag Behöver Är Flera Minnen Utav Dig"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6406,12 +6406,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7130,
             Id = 638316,
-            Name = "Det gör ont (Easy Achievement)" // TODO:
+            Name = "Finns de Nått Mer O Säga?"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6590,
             Id = 638317,
-            Name = "Det gör ont (Hard Achievement)" // TODO:
+            Name = "Allt Vi Gjort I Våra Dar"
         )
     ),
     Song(
@@ -6431,7 +6431,7 @@ SONG_DETAILS = [
                 Phrases = 57,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638321,
-                    Name = "Himlen runt hörnet (Phrase Achievement)" // TODO:
+                    Name = "Men du Fanns Här Mitt Framför Mig"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6452,12 +6452,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6970,
             Id = 638319,
-            Name = "Himlen runt hörnet (Easy Achievement)" // TODO:
+            Name = "Alltid Nån Som Blir Över"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6430,
             Id = 638320,
-            Name = "Himlen runt hörnet (Hard Achievement)" // TODO:
+            Name = "En Egen Ängel I en Säng"
         )
     ),
     Song(
@@ -6477,7 +6477,7 @@ SONG_DETAILS = [
                 Phrases = 65,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638324,
-                    Name = "Värsta grymma tjejen (Phrase Achievement)" // TODO:
+                    Name = "Nya Damer Varje Dag Har Vart Min Filosofi"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6498,12 +6498,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7450,
             Id = 638322,
-            Name = "Värsta grymma tjejen (Easy Achievement)" // TODO:
+            Name = "Hon Är Mitt Alternativ"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6910,
             Id = 638323,
-            Name = "Värsta grymma tjejen (Hard Achievement)" // TODO:
+            Name = "Cattenaccis Bäste Kund"
         )
     ),
     Song(
@@ -6523,7 +6523,7 @@ SONG_DETAILS = [
                 Phrases = 79,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638327,
-                    Name = "Sarah (Phrase Achievement)" // TODO:
+                    Name = "Och Sen Finns Bara Längtan Kvar"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6544,12 +6544,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7460,
             Id = 638325,
-            Name = "Sarah (Easy Achievement)" // TODO:
+            Name = "Jag väntar I Hörnet Vid 7-Eleven"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6920,
             Id = 638326,
-            Name = "Sarah (Hard Achievement)" // TODO:
+            Name = "De Ropar Hennes Namn Fast Ingen Hör"
         )
     ),
     Song(
@@ -6569,7 +6569,7 @@ SONG_DETAILS = [
                 Phrases = 60,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638330,
-                    Name = "Hos dig är jag underbar (Phrase Achievement)" // TODO:
+                    Name = "För Allt Jag Kräver Är Ett Svar"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6590,12 +6590,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6980,
             Id = 638328,
-            Name = "Hos dig är jag underbar (Easy Achievement)" // TODO:
+            Name = "Säg Nu Hur du Ser Mig"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6440,
             Id = 638329,
-            Name = "Hos dig är jag underbar (Hard Achievement)" // TODO:
+            Name = "Vågat Bygga På Nåt Nytt"
         )
     ),
     Song(
@@ -6615,7 +6615,7 @@ SONG_DETAILS = [
                 Phrases = 83,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638333,
-                    Name = "Show Me Love (Phrase Achievement)" // TODO:
+                    Name = "I'll Give You My Heart If You Just Give Me Love"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6636,12 +6636,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638331,
-            Name = "Show Me Love (Easy Achievement)" // TODO:
+            Name = "Never Thought I Would Meet Someone like You"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 5800,
             Id = 638332,
-            Name = "Show Me Love (Hard Achievement)" // TODO:
+            Name = "I Know You've Got Potential"
         )
     ),
     Song(
@@ -6661,7 +6661,7 @@ SONG_DETAILS = [
                 Phrases = 59,
                 PhraseCountAchievement = AchievementMetadata(
                     Id = 638336,
-                    Name = "Under ytan (Phrase Achievement)" // TODO:
+                    Name = "Bränner Bilden Mig"
                 ),
                 Leaderboards = {
                     DIFFICULTY_EASY: SongPartLeaderboard(
@@ -6682,12 +6682,12 @@ SONG_DETAILS = [
         EasyAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 638334,
-            Name = "Under ytan (Easy Achievement)" // TODO:
+            Name = "Finns Det Skratt Och Gråt"
         ),
         HardAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6260,
             Id = 638335,
-            Name = "Under ytan (Hard Achievement)" // TODO:
+            Name = "Jag Vet, Jag Vet, Jag Vet Att du Finns Där"
         )
     )
 ]
@@ -6778,7 +6778,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7500,
             Id = 638038,
-            Name = "Random Medley (Score Achievement)" // TODO:
+            Name = "Top of the Pops"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 172649,
@@ -6815,7 +6815,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6810,
             Id = 638039,
-            Name = "Golden Oldies Medley (Score Achievement)" // TODO:
+            Name = "Living Life Is Fun and We've Just Begun"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 172652,
@@ -6847,7 +6847,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 638040,
-            Name = "Sunshine Medley (Score Achievement)" // TODO:
+            Name = "Jump on Board, Take a Ride"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 172655,
@@ -6879,7 +6879,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638041,
-            Name = "Rebel Yell Medley (Score Achievement)" // TODO:
+            Name = "Don't Really Care About the Things That They Say"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 172658,
@@ -6916,7 +6916,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638042,
-            Name = "Grrrl Power Medley (Score Achievement)" // TODO:
+            Name = "She Needed to Come Back Down to Earth"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 172661,
@@ -6948,7 +6948,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638043,
-            Name = "Heartache Medley (Score Achievement)" // TODO:
+            Name = "Sat by the River and It Made Me Complete"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 172664,
@@ -7004,7 +7004,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638337,
-            Name = "Heartache Medley (Score Achievement)" // TODO:
+            Name = "When You're in Love, What Can Go Wrong?"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173288,
@@ -7026,7 +7026,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638338,
-            Name = "Deutsches Medley (Score Achievement)" // TODO:
+            Name = "Du Mich Überall Erreichst"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173291,
@@ -7064,7 +7064,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6810,
             Id = 638339,
-            Name = "Italian Pop Medley (Score Achievement)" // TODO:
+            Name = "Bisognerebbe Darti e Mai Privarti"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173297,
@@ -7104,7 +7104,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638340,
-            Name = "Party Medley (Score Achievement)" // TODO:
+            Name = "Dando Un Senso Ai Sogni Miei"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173303,
@@ -7144,7 +7144,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638341,
-            Name = "Heartache Medley (Score Achievement)" // TODO:
+            Name = "Quello Che Succederà Se Poi Ti Senti Uguale"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173309,
@@ -7166,7 +7166,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6810,
             Id = 638342,
-            Name = "Popurrí de Rock (Score Achievement)" // TODO:
+            Name = "Que Me Volvió Un Caradura"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173312,
@@ -7188,7 +7188,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 638343,
-            Name = "Popurrí de Folk Moderno (Score Achievement)" // TODO:
+            Name = "Vuelve El Espíritu Olvidado"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173315,
@@ -7210,7 +7210,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638344,
-            Name = "Popurrí de Compás Débil (Score Achievement)" // TODO:
+            Name = "Tiempos Raros Pa' la Peña en Este Planeta"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173318,
@@ -7232,7 +7232,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638345,
-            Name = "Popurrí de Compás Acentuado (Score Achievement)" // TODO:
+            Name = "Es la Sangre de la Tierra en Que Nací"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173321,
@@ -7254,7 +7254,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638346,
-            Name = "Popurrí Romántico (Score Achievement)" // TODO:
+            Name = "Canija, Yo No Te Merezco"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173324,
@@ -7276,7 +7276,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 7500,
             Id = 638347,
-            Name = "Popurrí al Azar (Score Achievement)" // TODO:
+            Name = "Lo Más Popular"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173327,
@@ -7352,7 +7352,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638348,
-            Name = "Guitar Medley (Score Achievement)" // TODO:
+            Name = "Right Now, It's Gonna Take You Over"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173339,
@@ -7374,7 +7374,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638349,
-            Name = "Down Under Medley (Score Achievement)" // TODO:
+            Name = "A Triangle Trying to Squeeze Through a Circle"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173342,
@@ -7412,7 +7412,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6810,
             Id = 638350,
-            Name = "Party-medley (Score Achievement)" // TODO:
+            Name = "Touch Me, How Can It Be?"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173348,
@@ -7434,7 +7434,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 638351,
-            Name = "Klassiker-medley (Score Achievement)" // TODO:
+            Name = "We Move Together and We Dig the Song"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173351,
@@ -7456,7 +7456,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638352,
-            Name = "Rask medley (Score Achievement)" // TODO:
+            Name = "People Say Nothing's Gonna Save Me"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173354,
@@ -7478,7 +7478,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6330,
             Id = 638353,
-            Name = "Norsk medley (Score Achievement)" // TODO:
+            Name = "Skal Vi Seile vårt Skip Mot Et Ukjent Land"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173357,
@@ -7500,7 +7500,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638354,
-            Name = "Rolig medley (Score Achievement)" // TODO:
+            Name = "Det Er Amor Som Regjerer"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173360,
@@ -7538,7 +7538,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6810,
             Id = 638355,
-            Name = "Medley för killar (Score Achievement)" // TODO:
+            Name = "Även Vindarna Kan Vända"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173366,
@@ -7560,7 +7560,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6800,
             Id = 638356,
-            Name = "Medley för tjejer (Score Achievement)" // TODO:
+            Name = "Här Finns Bara du Och Jag"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173369,
@@ -7582,7 +7582,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6340,
             Id = 638357,
-            Name = "Svenskt medley (Score Achievement)" // TODO:
+            Name = "Sitter Stadigt På Grenen"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173372,
@@ -7622,7 +7622,7 @@ MEDLEY_DETAILS = [
         ScoreAchievement = ScoreTargetAchievementMetadata(
             TargetScore = 6320,
             Id = 638358,
-            Name = "Kärlekssångsmedley (Score Achievement)" // TODO:
+            Name = "Det Verkar Som Om Mina Ensamma Dar För Alltid Är Över"
         ),
         Leaderboards = {
             DIFFICULTY_EASY: 173378,
@@ -7671,7 +7671,7 @@ assert(length(SONG_DETAILS) == 125, format("{0} songs defined out of 125 expecte
 function contains_substring(s, sub) {
     if (length(sub) <= length(s)) {
         for i in range(0, length(s) - length(sub)) {
-            if (substring(s, length(sub)) == sub) {
+            if (substring(s, i, length(sub)) == sub) {
                 return true
             }
         }
@@ -7708,7 +7708,8 @@ for song in SONG_DETAILS {
         assert(part.Id >= 0 && part.Id <= 2, format("Song {0} has Part ID {1}", song.Title, part.Id))
         assert(part.Phrases > 0, format("Song {0} Part {1} has no phrases counted", song.Title, part.Id))
         assert(part.PhraseCountAchievement.Id != 0 && part.PhraseCountAchievement.Id != -1, format("Song {0} Part {1} has no Phrase Count Achievement ID", song.Title, part.Id))
-        // assert(contains_substring(part.PhraseCountAchievement.Name, "(Phrase Achievement)"), format("Song {0} Part {1} has a placeholder achievement name {2}", song.Title, part.Id, part.PhraseCountAchievement.Name))
+        assert(!contains_substring(part.PhraseCountAchievement.Name, "(Phrase Achievement)"), format("Song {0} Part {1} has a placeholder achievement name {2}", song.Title, part.Id, part.PhraseCountAchievement.Name))
+        assert(length(part.PhraseCountAchievement.Name) <= 58, format("Song {0} Part {1} has a too long phrase achievement name {2}", song.Title, part.Id, part.PhraseCountAchievement.Name))
         assert(part.Leaderboards[DIFFICULTY_EASY].NormalLengthId != 0 && part.Leaderboards[DIFFICULTY_EASY].NormalLengthId != -1, format("Song {0} Part {1} has no Easy Leaderboard ID", song.Title, part.Id))
         assert(part.Leaderboards[DIFFICULTY_MEDIUM].NormalLengthId != 0 && part.Leaderboards[DIFFICULTY_MEDIUM].NormalLengthId != -1, format("Song {0} Part {1} has no Medium Leaderboard ID", song.Title, part.Id))
         assert(part.Leaderboards[DIFFICULTY_HARD].NormalLengthId != 0 && part.Leaderboards[DIFFICULTY_HARD].NormalLengthId != -1, format("Song {0} Part {1} has no Hard Leaderboard ID", song.Title, part.Id))
@@ -7720,10 +7721,12 @@ for song in SONG_DETAILS {
     }
 
     assert(song.EasyAchievement.Id != 0 && song.EasyAchievement.Id != -1, format("Song {0} has no Easy Achievement ID", song.Title))
-    // assert(contains_substring(song.EasyAchievement.Name, "(Easy Achievement)"), format("Song {0} has a placeholder achievement name {1}", song.Title, song.EasyAchievement.Name))
+    assert(!contains_substring(song.EasyAchievement.Name, "(Easy Achievement)"), format("Song {0} has a placeholder achievement name {1}", song.Title, song.EasyAchievement.Name))
+    assert(length(song.EasyAchievement.Name) <= 58, format("Song {0} has a too long easy achievement name {1}", song.Title, song.EasyAchievement.Name))
     assert(song.EasyAchievement.TargetScore != 0 && song.EasyAchievement.TargetScore != -1, format("Song {0} has no Easy score target", song.Title))
     assert(song.HardAchievement.Id != 0 && song.HardAchievement.Id != -1, format("Song {0} has no Hard Achievement ID", song.Title))
-    // assert(contains_substring(song.HardAchievement.Name, "(Hard Achievement)"), format("Song {0} has a placeholder achievement name {1}", song.Title, song.HardAchievement.Name))
+    assert(!contains_substring(song.HardAchievement.Name, "(Hard Achievement)"), format("Song {0} has a placeholder achievement name {1}", song.Title, song.HardAchievement.Name))
+    assert(length(song.HardAchievement.Name) <= 58, format("Song {0} has a too long hard achievement name {1}", song.Title, song.HardAchievement.Name))
     assert(song.HardAchievement.TargetScore != 0 && song.HardAchievement.TargetScore != -1, format("Song {0} has no Hard score target", song.Title))
     assert(song.EasyAchievement.TargetScore - song.HardAchievement.TargetScore == 540, format("Song {0}'s Hard score is not 540 less than its Easy score", song.Title))
 }
@@ -7743,7 +7746,8 @@ for medley in MEDLEY_DETAILS {
     }
 
     assert(!medley.HasAchievement() || (medley.ScoreAchievement.Id != 0 && medley.ScoreAchievement.Id != -1), format("Medley {0} has no Score Achievement ID", medley.Title))
-    // assert(contains_substring(medley.ScoreAchievement.Name, "(Score Achievement)"), format("Medley {0} has a placeholder achievement name {1}", medley.Title, medley.ScoreAchievement.Name))
+    assert(!contains_substring(medley.ScoreAchievement.Name, "(Score Achievement)"), format("Medley {0} has a placeholder achievement name {1}", medley.Title, medley.ScoreAchievement.Name))
+    assert(length(medley.ScoreAchievement.Name) <= 58, format("Medley {0} has a too long achievement name {1}", medley.Title, medley.ScoreAchievement.Name))
 
     assert(medley.Leaderboards[DIFFICULTY_EASY] != 0 && medley.Leaderboards[DIFFICULTY_EASY] != -1, format("Medley {0} has no Easy Leaderboard ID", medley.Title))
     assert(medley.Leaderboards[DIFFICULTY_MEDIUM] != 0 && medley.Leaderboards[DIFFICULTY_MEDIUM] != -1, format("Medley {0} has no Medium Leaderboard ID", medley.Title))
@@ -7801,15 +7805,15 @@ function song_part_id(region) => dword(dword(PLAYER_PART_DETAILS_ADDR[region]) +
 function difficulty(region) => dword(dword(PLAYER_DETAILS_POINTER_ADDR[region]) + 0x049c + 0x30)
 
 SONG_DETAILS_POINTER_ADDR = {
-    REGION_EUROPE    : 0x01c3e654, // TODO: I know this moves but I'm just rolling with this
-    REGION_FRANCE    : 0x01c3e6e4, // TODO:
-    REGION_GERMANY   : 0x01c3ebd4, // TODO:
-    REGION_ITALY     : 0x01c22094, // TODO:
-    REGION_SPAIN     : 0x01c22294, // TODO:
-    REGION_AUSTRALIA : 0x01c22024, // TODO:
-    REGION_NORWAY    : 0x01c27524, // TODO:
-    REGION_SWEDEN    : 0x01c22024, // TODO:
-    REGION_UK        : 0x01c3e454 // TODO:
+    REGION_EUROPE    : 0x01c3e654, // This is a weirdly stack-based space but I've never seen it move so we'll roll with it.
+    REGION_FRANCE    : 0x01c3e6e4,
+    REGION_GERMANY   : 0x01c3ebd4,
+    REGION_ITALY     : 0x01c22094,
+    REGION_SPAIN     : 0x01c22294,
+    REGION_AUSTRALIA : 0x01c22024,
+    REGION_NORWAY    : 0x01c27524,
+    REGION_SWEDEN    : 0x01c22024,
+    REGION_UK        : 0x01c3e454
 }
 function phrase_bonus(region) => dword(dword(SONG_DETAILS_POINTER_ADDR[region]) + 0x3c)
 function total_score(region) => dword(dword(SONG_DETAILS_POINTER_ADDR[region]) + 0x40)

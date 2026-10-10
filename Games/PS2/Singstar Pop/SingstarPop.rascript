@@ -7654,12 +7654,12 @@ MEDLEY_TO_LENGTH = {}
 MEDLEY_TO_LENGTH_FORMATTED = {}
 for medley in MEDLEY_DETAILS {
     for medley_id in medley.Ids {
-        MEDLEY_TO_NAME[medley_id.Id + medley_id.Region] = medley_id.Title
-        MEDLEY_TO_LENGTH[medley_id.Id + medley_id.Region] = medley.Length
+        MEDLEY_TO_NAME[medley_id.Id + (medley_id.Region * 3)] = medley_id.Title
+        MEDLEY_TO_LENGTH[medley_id.Id + (medley_id.Region * 3)] = medley.Length
         if (medley.Length != -1) {
-            MEDLEY_TO_LENGTH_FORMATTED[medley_id.Id + medley_id.Region] = format_song_length(medley.Length)
+            MEDLEY_TO_LENGTH_FORMATTED[medley_id.Id + (medley_id.Region * 3)] = format_song_length(medley.Length)
         } else {
-            MEDLEY_TO_LENGTH_FORMATTED[medley_id.Id + medley_id.Region] = "-:--"
+            MEDLEY_TO_LENGTH_FORMATTED[medley_id.Id + (medley_id.Region * 3)] = "-:--"
         }
     }
 }

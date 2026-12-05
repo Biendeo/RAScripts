@@ -37889,12 +37889,12 @@ function power_challenge_description(song) {
 
     hyperspeed_string = ""
     if (metadata.HyperSpeed >= 0) {
-        hyperspeed_string = format(" and with the Hyper-Speed Extra set to at least {0}", metadata.HyperSpeed)
+        hyperspeed_string = format(" and with Hyper-Speed set to at least {0}", metadata.HyperSpeed)
     }
 
     color_shuffle_string = ""
     if (metadata.ColorShuffle == true) {
-        color_shuffle_string = " and with the Color Shuffle Extra enabled"
+        color_shuffle_string = " and with Color Shuffle enabled"
     }
 
     return format("Clear \"{0}\" in Power Challenge mode on {1} {2} {3} using the {4}{5}{6}", song.Title, difficulty_string, INSTRUMENT_TO_NAME[metadata.Instrument], target_string, power_string, hyperspeed_string, color_shuffle_string)
@@ -39102,6 +39102,7 @@ for song in SONGS {
         assert(song.PowerChallengeAchievement.ChallengeType != POWER_CHALLENGE_TARGET_STAR_POWERS_HIT, format("Song {0} is a STAR_POWERS_HIT challenge and needs to be switched with a different challenge.", song.Title))
         assert(song.PowerChallengeAchievement.ChallengeType != POWER_CHALLENGE_TARGET_GENERATED_SP_STREAKS, format("Song {0} is a GENERATED_SP_STREAKS challenge and needs to be switched with a different challenge.", song.Title))
         assert(song.PowerChallengeAchievement.ChallengeType != POWER_CHALLENGE_TARGET_STARS_EARNED, format("Song {0} is a STARS_EARNED challenge and needs to be switched with a different challenge.", song.Title))
+        assert(length(power_challenge_description(song)) <= 256, format("Song {0} has too long a Power Challenge description: {1}.", song.Title, power_challenge_description(song)))
         achievement(
             title = song.PowerChallengeAchievement.Metadata.Title,
             description = power_challenge_description(song),

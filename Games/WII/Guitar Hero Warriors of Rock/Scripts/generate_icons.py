@@ -279,11 +279,19 @@ def generate_song_achievements() -> None:
             band_five_star_image.paste(QUICKPLAY_STAR_IMAGE, (46, 44), QUICKPLAY_STAR_IMAGE)
             band_five_star_image.save(f"Icons/Output/Co-Op/Quickplay-{normalize_song_title_for_file(song)}-Band.png")
 
-        if song.Title != "Suicide & Redemption J.H." and song.Title != "Suicide & Redemption K.H.":
+        if song.Title != "Suicide & Redemption J.H." and song.Title != "Suicide & Redemption K.H." and song.PowerChallengeAchievement is not None:
             # The Power Challenge is merged for this song.
             power_challenge_art = song_art.copy()
-            power_challenge_art.paste(DIFFICULTY_IMAGE["Expert"], (38, -2), DIFFICULTY_IMAGE["Expert"])
-            power_challenge_art.paste(POWER_CHALLENGE_STAR_IMAGE, (-2, -2), POWER_CHALLENGE_STAR_IMAGE)
+            instrument_name = INSTRUMENT_TO_NAME[song.PowerChallengeAchievement.Instrument]
+            instrument_image = INSTRUMENT_IMAGE[instrument_name]
+            power_challenge_art.paste(instrument_image, (-2, -2), instrument_image)
+            drum_metadata = next((i for i in song.Instruments if i.Instrument == INSTRUMENT_DRUMS), None)
+            if song.PowerChallengeAchievement.Instrument == INSTRUMENT_DRUMS and drum_metadata is not None and drum_metadata.ExpertPlusAvailable:
+                difficulty_image = DIFFICULTY_IMAGE["Expert+"]
+            else:
+                difficulty_image = DIFFICULTY_IMAGE["Expert"]
+            power_challenge_art.paste(difficulty_image, (38, -2), difficulty_image)
+            power_challenge_art.paste(POWER_CHALLENGE_STAR_IMAGE, (-2, 38), POWER_CHALLENGE_STAR_IMAGE)
             power_challenge_art.save(f"Icons/Output/{subset}PowerChallenge-{normalize_song_title_for_file(song)}.png")
 
             if song.Source == SOURCE_GHWOR and not song.Title.startswith("2112"):

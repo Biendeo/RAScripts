@@ -33,9 +33,7 @@ function virtual_to_ra_address(x) => x & 0x1fffffff
 
 // #region CONSTANTS
 
-// Uncomment these when RATools stops panicking!
 DLC_SUBSET = achievement_set("DLC", type = "BONUS", id = 37916)
-// POWER_CHALLENGE_SUBSET = achievement_set("Power Challenge", type = "BONUS", id = 2)
 FC_SUBSET = achievement_set("Expert(+) Full Combos", type = "BONUS", id = 37909)
 FULL_BAND_SUBSET = achievement_set("Full Band Co-Op", type = "BONUS", id = 37908)
 
@@ -144,8 +142,61 @@ class InstrumentMetadata {
     PowerChallengeStarLeaderboardId = 0
 }
 
-class PowerChallengeAchievementMetadata {
+class VoidPowerChallengeAchievementMetadata {
     StarTarget = -1
+    Metadata = AchievementMetadata()
+}
+
+POWER_SPEED_FREAK          = 0
+POWER_STAR_POWER_GENERATOR = 1
+POWER_CROWD_HYPER          = 2
+POWER_STAR_POWER_AMPLIFIER = 3
+POWER_STAR_POWER_NOVA      = 4
+POWER_MULTIPLIER_EXTENDER  = 5
+POWER_STREAK_GUARDIAN      = 6
+POWER_RESURRECTOR          = 7
+
+POWER_TO_NAME = {
+    POWER_SPEED_FREAK:          "Speed Freak",
+    POWER_STAR_POWER_GENERATOR: "Star Power Generator",
+    POWER_CROWD_HYPER:          "Crowd Hyper",
+    POWER_STAR_POWER_AMPLIFIER: "Star Power Amplifier",
+    POWER_STAR_POWER_NOVA:      "Star Power Nova",
+    POWER_MULTIPLIER_EXTENDER:  "Multiplier Extender",
+    POWER_STREAK_GUARDIAN:      "Streak Guardian",
+    POWER_RESURRECTOR:          "Resurrector"
+}
+
+POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER   = 0
+POWER_CHALLENGE_TARGET_STREAK_HELD          = 1
+POWER_CHALLENGE_TARGET_NOTES_HIT            = 2
+POWER_CHALLENGE_TARGET_STAR_POWERS_HIT      = 3
+POWER_CHALLENGE_TARGET_GREEN_ROCK_METER     = 4
+POWER_CHALLENGE_TARGET_GENERATED_SP_STREAKS = 5
+POWER_CHALLENGE_TARGET_STARS_EARNED         = 6
+
+
+class PowerChallengeAchievementMetadata {
+    Powers = []
+    Instrument = -1
+    ChallengeType = -1
+    SectionStart = -1 // How many notes have to be passed before this starts counting
+    SectionEnd = -1 // How many notes have to be passed before this ends counting
+    SectionName = ""
+    MultipleSections = false
+
+    // These are mutually exclusive targets depending on the Challenge type
+    AverageMultiplierTarget = -1
+    NotesHitTarget = -1
+    NotesHitTotal = -1
+    SectionIndicies = []
+    SpPhrasesHitTarget = -1
+    GeneratedSpStreakTarget = -1
+    StarTarget = -1
+
+    HyperSpeed = -1
+    ColorShuffle = false
+
     Metadata = AchievementMetadata()
 }
 
@@ -169,6 +220,7 @@ class Song {
     FullBandFiveStarAchievementMetadata = AchievementMetadata()
     FullBandLeaderboardId = 0
     PowerChallengeAchievement = PowerChallengeAchievementMetadata()
+    VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata()
     QuestDominateAchievement = Nullable()
     VocalChallengeAchievement = Nullable()
 }
@@ -278,6 +330,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155783,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 20.000,
+            Metadata = AchievementMetadata(
+                Title = "Here You Are Down on Your Knees Again",
+                Id = 650705,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "Here You Are Down on Your Knees Again",
@@ -393,6 +456,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155784,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.670,
+            Metadata = AchievementMetadata(
+                Title = "Sitting on a Park Bench",
+                Id = 650706,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Sitting on a Park Bench",
@@ -508,7 +582,23 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155785,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
-            StarTarget = 19, // TODO: Absolutely impossible on guitar, needs to be 15.
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Bridge\", \"Fear Solo\", \"Loathing Solo\", and \"We Can't Stop Here!",
+            MultipleSections = true,
+            NotesHitTarget = 281,
+            NotesHitTotal = 290,
+            SectionIndicies = [12, 13, 14, 15, 16, 17, 18, 19],
+            ColorShuffle = true,
+            Metadata = AchievementMetadata(
+                Title = "He Who Makes a Beast Out of Himself",
+                Id = 650707,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
+            StarTarget = 19, // VOID: Absolutely impossible on guitar, needs to be 15.
             Metadata = AchievementMetadata(
                 Title = "He Who Makes a Beast Out of Himself",
                 Id = 576137,
@@ -623,6 +713,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155786,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo A\" and \"Guitar Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 147,
+            NotesHitTotal = 152,
+            SectionIndicies = [6, 7],
+            Metadata = AchievementMetadata(
+                Title = "It's Mine, Mine, All Mine",
+                Id = 650708,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "It's Mine, Mine, All Mine",
@@ -738,6 +843,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155787,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "If I Could Hawk My Love",
+                Id = 650709,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "If I Could Hawk My Love",
@@ -841,6 +956,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155788,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 12.840,
+            Metadata = AchievementMetadata(
+                Title = "July 31st (The Last Stand)",
+                Id = 650710,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "July 31st (The Last Stand)",
@@ -956,6 +1082,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155789,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            HyperSpeed = 2,
+            Metadata = AchievementMetadata(
+                Title = "Digging Deeper Just to Throw It Away",
+                Id = 650711,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Digging Deeper Just to Throw It Away",
@@ -990,7 +1127,7 @@ GHWOR_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 581601,
-                    Points = 50 // TODO: Lemon says 50 on this one, I thought 25.
+                    Points = 50 // DISCUSS: Lemon says 50 on this one, I thought 25.
                 ),
                 StarChallengeAchievement = StarChallengeAchievementMetadata(
                     ChallengeIndicies = [0, 1, 2]
@@ -1071,6 +1208,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155790,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_NOVA, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 1266,
+            SectionEnd = 1470,
+            SectionName = "Take Your Life",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "Disappear Into the Fog",
+                Id = 650712,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "Disappear Into the Fog",
@@ -1186,6 +1337,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155791,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STAR_POWER_AMPLIFIER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "Skin Against Skin, Blood and Bone",
+                Id = 650713,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "Skin Against Skin, Blood and Bone",
@@ -1301,6 +1462,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155792,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "Mama, Just Killed a Man",
+                Id = 650714,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Mama, Just Killed a Man",
@@ -1416,6 +1587,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155793,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Sodom Solo",
+            MultipleSections = true,
+            NotesHitTarget = 427,
+            NotesHitTotal = 442,
+            SectionIndicies = [11, 12, 13, 14],
+            Metadata = AchievementMetadata(
+                Title = "When It Came No One Was Spared",
+                Id = 650715,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "When It Came No One Was Spared",
@@ -1531,6 +1717,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155794,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo A\" and \"Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 170,
+            NotesHitTotal = 175,
+            SectionIndicies = [8, 9],
+            Metadata = AchievementMetadata(
+                Title = "Home Isn't My Way",
+                Id = 650716,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Home Isn't My Way",
@@ -1655,6 +1856,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155795,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Flamenco Calling",
+            MultipleSections = false,
+            NotesHitTarget = 147,
+            NotesHitTotal = 149,
+            SectionIndicies = [0],
+            Metadata = AchievementMetadata(
+                Title = "Wings That Take This Sparrow",
+                Id = 650717,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "Wings That Take This Sparrow",
@@ -1770,6 +1986,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155796,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo 1\" and \"Guitar Solo 2",
+            MultipleSections = true,
+            NotesHitTarget = 359,
+            NotesHitTotal = 374,
+            SectionIndicies = [3, 4],
+            Metadata = AchievementMetadata(
+                Title = "Makes Me Feel Right at Home",
+                Id = 650718,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Makes Me Feel Right at Home",
@@ -1885,6 +2116,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155797,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_NOVA, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo 1\" and \"Solo 2",
+            MultipleSections = true,
+            NotesHitTarget = 441,
+            NotesHitTotal = 519,
+            SectionIndicies = [12, 14, 15, 16, 17],
+            Metadata = AchievementMetadata(
+                Title = "Generals in Their Slow Defeats",
+                Id = 650719,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "Generals in Their Slow Defeats",
@@ -2009,6 +2255,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155798,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330,
+            Metadata = AchievementMetadata(
+                Title = "Your Dead-End Dreams Don't Make You Smile",
+                Id = 650720,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Your Dead-End Dreams Don't Make You Smile",
@@ -2133,6 +2390,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155799,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo A\" and \"Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 183,
+            NotesHitTotal = 188,
+            SectionIndicies = [12, 13],
+            Metadata = AchievementMetadata(
+                Title = "The Children Start to March",
+                Id = 650721,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "The Children Start to March",
@@ -2248,6 +2520,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155800,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 14.000,
+            Metadata = AchievementMetadata(
+                Title = "Between Pleasure and Pain",
+                Id = 650722,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Between Pleasure and Pain",
@@ -2363,6 +2646,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155801,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_NOVA, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 8.200,
+            Metadata = AchievementMetadata(
+                Title = "I Only Want Sympathy in the Form of You",
+                Id = 650723,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Only Want Sympathy in the Form of You",
@@ -2487,6 +2781,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155802,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 507,
+            SectionEnd = 728,
+            SectionName = "Solo",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "Swept off Our Feet by Misery",
+                Id = 650724,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Swept off Our Feet by Misery",
@@ -2521,7 +2829,7 @@ GHWOR_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 581653,
-                    Points = 25 // TODO: Lemon says this is 25, I thought 50, but I also think Modern Day Cowboy's more a 25.
+                    Points = 25 // DISCUSS: Lemon says this is 25, I thought 50, but I also think Modern Day Cowboy's more a 25.
                 ),
                 StarChallengeAchievement = StarChallengeAchievementMetadata(
                     ChallengeIndicies = [0, 1, 2]
@@ -2602,6 +2910,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155803,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "The Choke",
+            MultipleSections = false,
+            NotesHitTarget = 100,
+            NotesHitTotal = 101,
+            SectionIndicies = [5],
+            Metadata = AchievementMetadata(
+                Title = "I Had to Pay My Dues",
+                Id = 650725,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Had to Pay My Dues",
@@ -2717,6 +3040,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155804,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 17.500,
+            Metadata = AchievementMetadata(
+                Title = "To Drag You Down with Me to Kick the Last Nail In",
+                Id = 650726,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "To Drag You Down with Me to Kick the Last Nail In",
@@ -2832,6 +3166,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155805,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "Was This Over Before It Ever Began?",
+                Id = 650727,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Was This Over Before It Ever Began?",
@@ -2947,6 +3291,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155806,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 326,
+            SectionEnd = 516,
+            SectionName = "Open Up the Solo",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "To Show You How Much You Mean to Me",
+                Id = 650728,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "To Show You How Much You Mean to Me",
@@ -3062,6 +3420,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155807,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "I Ain't No Fortunate One",
+                Id = 650729,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Ain't No Fortunate One",
@@ -3186,6 +3554,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155808,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo 1\" and \"Guitar Solo 2",
+            MultipleSections = true,
+            NotesHitTarget = 221,
+            NotesHitTotal = 231,
+            SectionIndicies = [7, 8, 10, 11],
+            Metadata = AchievementMetadata(
+                Title = "Lead You Into the Promised Land",
+                Id = 650730,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Lead You Into the Promised Land",
@@ -3310,6 +3693,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155809,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 1898,
+            SectionEnd = 2410,
+            SectionName = "OMGWTFBBQ!?",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "We Are Riding for the Battlefield in Force Tonight",
+                Id = 650731,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "We Are Riding for the Battlefield in Force Tonight",
@@ -3425,6 +3822,18 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155810,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            HyperSpeed = 1,
+            ColorShuffle = true,
+            Metadata = AchievementMetadata(
+                Title = "She Never Loved Me, Why Should Anyone?",
+                Id = 650732,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "She Never Loved Me, Why Should Anyone?",
@@ -3549,6 +3958,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155811,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 759,
+            SectionEnd = 845,
+            SectionName = "Solo",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "You Can't Hide",
+                Id = 650733,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "You Can't Hide",
@@ -3664,6 +4087,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155812,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 20.000,
+            Metadata = AchievementMetadata(
+                Title = "I'm Going to Knock It All Down",
+                Id = 650734,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "I'm Going to Knock It All Down",
@@ -3779,6 +4213,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155813,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 27.000, // SP will last the whole song, and an FC got 31.584x
+            Metadata = AchievementMetadata(
+                Title = "The Walls Are Closing In",
+                Id = 650735,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "The Walls Are Closing In",
@@ -3898,6 +4343,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155814,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "No Man's Land",
+            MultipleSections = true,
+            NotesHitTarget = 383,
+            NotesHitTotal = 421,
+            SectionIndicies = [17, 18, 19, 20],
+            Metadata = AchievementMetadata(
+                Title = "Some People Risk to Employ Me",
+                Id = 650736,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Some People Risk to Employ Me",
@@ -4022,6 +4482,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155815,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 17.500,
+            Metadata = AchievementMetadata(
+                Title = "Tired of Livin' like a Blind Man",
+                Id = 650737,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Tired of Livin' like a Blind Man",
@@ -4146,6 +4617,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155816,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 562,
+            SectionEnd = 612,
+            SectionName = "Guitar Solo",
+            MultipleSections = false,
+            HyperSpeed = 2,
+            Metadata = AchievementMetadata(
+                Title = "Hot Sweat, Got Debt",
+                Id = 650738,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Hot Sweat, Got Debt",
@@ -4270,6 +4756,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155817,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Far Beyond Solo",
+            MultipleSections = true,
+            NotesHitTarget = 153,
+            NotesHitTotal = 160,
+            SectionIndicies = [9, 10, 11, 12],
+            Metadata = AchievementMetadata(
+                Title = "Venereal Mother Embrace the Loss",
+                Id = 650739,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Venereal Mother Embrace the Loss",
@@ -4385,6 +4886,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155818,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "I'm Telling You the Truth",
+                Id = 650740,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "I'm Telling You the Truth",
@@ -4500,6 +5011,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155819,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 17.500, // SP goes in and out but there's plenty of notes.
+            Metadata = AchievementMetadata(
+                Title = "A Flag of Many Colors Is What This Land's All About",
+                Id = 650741,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "A Flag of Many Colors Is What This Land's All About",
@@ -4615,6 +5137,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155820,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 24.000, // This might sound impossible but the SP lasts the whole song and an FC gets a 28.3x multiplier somehow. This gives enough wiggle room for about 15 notes missed.
+            Metadata = AchievementMetadata(
+                Title = "Promises of What I Seemed to Be",
+                Id = 650742,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Promises of What I Seemed to Be",
@@ -4730,6 +5263,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155821,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "All I Can Do Is Play",
+                Id = 650743,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "All I Can Do Is Play",
@@ -4854,6 +5397,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155822,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo A\" and \"Guitar Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 169,
+            NotesHitTotal = 175,
+            SectionIndicies = [13, 14],
+            Metadata = AchievementMetadata(
+                Title = "I Can't Wait Another Day Without You",
+                Id = 650744,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Can't Wait Another Day Without You",
@@ -4969,6 +5527,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155823,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "Tomorrow Is a Long, Long Time",
+                Id = 650745,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Tomorrow Is a Long, Long Time",
@@ -5084,6 +5652,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155824,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_NOVA, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            ColorShuffle = true,
+            Metadata = AchievementMetadata(
+                Title = "You Can't Understand That She's My Girl",
+                Id = 650746,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "You Can't Understand That She's My Girl",
@@ -5208,6 +5787,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155825,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "I Haven't Said Enough",
+                Id = 650747,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Haven't Said Enough",
@@ -5323,6 +5912,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155826,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo\", \"Chorus 3\", and \"Chorus Out",
+            MultipleSections = true,
+            NotesHitTarget = 270,
+            NotesHitTotal = 277,
+            SectionIndicies = [7, 8, 9],
+            Metadata = AchievementMetadata(
+                Title = "No Place for Hiding, Baby",
+                Id = 650748,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "No Place for Hiding, Baby",
@@ -5447,6 +6051,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155827,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 413,
+            SectionEnd = 482,
+            SectionName = "Guitar Solo A\" and \"Guitar Solo B",
+            MultipleSections = true,
+            HyperSpeed = 2,
+            Metadata = AchievementMetadata(
+                Title = "I Know You're Out There",
+                Id = 650749,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Know You're Out There",
@@ -5571,6 +6190,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155828,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000, // The Star Power lasts the whole song, gets about 24.076x on a full combo.
+            Metadata = AchievementMetadata(
+                Title = "I Felt You like Electric Light",
+                Id = 650750,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Felt You like Electric Light",
@@ -5695,6 +6325,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155829,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Modern Day Duel\" and \"Modern Day Solo",
+            MultipleSections = true,
+            NotesHitTarget = 184,
+            NotesHitTotal = 197,
+            SectionIndicies = [11, 12],
+            Metadata = AchievementMetadata(
+                Title = "Bang-Bang, Blow You Away",
+                Id = 650751,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Bang-Bang, Blow You Away",
@@ -5810,6 +6455,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155830,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 0,
+            SectionEnd = 108,
+            SectionName = "Tapping For Nothing",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "Custom Kitchen Deliveries",
+                Id = 650752,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Custom Kitchen Deliveries",
@@ -5934,6 +6593,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155831,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.000,
+            Metadata = AchievementMetadata(
+                Title = "What's the Difference of Never Knowing at All",
+                Id = 650753,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "What's the Difference of Never Knowing at All",
@@ -5977,7 +6647,7 @@ GHWOR_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 581769,
-                    Points = 50 // TODO: It's so borderline...
+                    Points = 50 // DISCUSS: It's so borderline...
                 ),
                 StarChallengeAchievement = StarChallengeAchievementMetadata(
                     ChallengeIndicies = [0, 1, 2]
@@ -6058,6 +6728,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155832,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Big Dog Solo\", \"Pretty Good Break\", and \"Mean Dog Solo",
+            MultipleSections = true,
+            NotesHitTarget = 616,
+            NotesHitTotal = 649,
+            SectionIndicies = [9, 10, 11, 12, 13, 14, 15],
+            Metadata = AchievementMetadata(
+                Title = "I've Been Scratchin' Fleas",
+                Id = 650754,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "I've Been Scratchin' Fleas",
@@ -6182,6 +6867,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155833,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo 1",
+            MultipleSections = false,
+            NotesHitTarget = 70,
+            NotesHitTotal = 78,
+            SectionIndicies = [2],
+            Metadata = AchievementMetadata(
+                Title = "We Are Strong, We Are One",
+                Id = 650755,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "We Are Strong, We Are One",
@@ -6297,6 +6997,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155834,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 12.840,
+            Metadata = AchievementMetadata(
+                Title = "Ma's Been Thrown Out of the Social Circle",
+                Id = 650756,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Ma's Been Thrown Out of the Social Circle",
@@ -6412,6 +7123,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155835,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 20.000, // The Star Power lasts the whole song, gets about 23.237x on a full combo.
+            Metadata = AchievementMetadata(
+                Title = "So Your Heart's Blown Open",
+                Id = 650757,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "So Your Heart's Blown Open",
@@ -6536,6 +7258,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155836,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_NOVA, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 630,
+            SectionEnd = 716,
+            SectionName = "Solo",
+            MultipleSections = false,
+            HyperSpeed = 1,
+            Metadata = AchievementMetadata(
+                Title = "But I Don't Care",
+                Id = 650758,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "But I Don't Care",
@@ -6660,6 +7397,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155837,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo A\" and \"Guitar Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 132,
+            NotesHitTotal = 142,
+            SectionIndicies = [7, 8],
+            Metadata = AchievementMetadata(
+                Title = "I Wish I Could, But It's Too Late",
+                Id = 650759,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "I Wish I Could, But It's Too Late",
@@ -6775,6 +7527,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155838,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 66,
+            SectionEnd = 132,
+            SectionName = "Intro B",
+            MultipleSections = false,
+            ColorShuffle = true,
+            Metadata = AchievementMetadata(
+                Title = "Razzle 'n' a Dazzle 'n' a Flash a Little Light",
+                Id = 650760,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Razzle 'n' a Dazzle 'n' a Flash a Little Light",
@@ -6890,6 +7657,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155839,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo 1\", \"Synth Solo\", and \"Guitar Solo 2",
+            MultipleSections = true,
+            NotesHitTarget = 394,
+            NotesHitTotal = 453,
+            SectionIndicies = [12, 13, 14, 15],
+            Metadata = AchievementMetadata(
+                Title = "Waiting for You, I Want to Just Tell You",
+                Id = 650761,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "Waiting for You, I Want to Just Tell You",
@@ -7014,6 +7796,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155840,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330,
+            Metadata = AchievementMetadata(
+                Title = "The Limits of the Dead",
+                Id = 650762,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "The Limits of the Dead",
@@ -7129,6 +7922,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155841,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Insatiable Solo 1",
+            MultipleSections = false,
+            NotesHitTarget = 107,
+            NotesHitTotal = 119,
+            SectionIndicies = [1],
+            Metadata = AchievementMetadata(
+                Title = "We Kill More than We Need",
+                Id = 650763,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "We Kill More than We Need",
@@ -7244,6 +8052,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155842,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo",
+            MultipleSections = false,
+            NotesHitTarget = 129,
+            NotesHitTotal = 133,
+            SectionIndicies = [10],
+            Metadata = AchievementMetadata(
+                Title = "We Love to Make You Overstand",
+                Id = 650764,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "We Love to Make You Overstand",
@@ -7359,6 +8182,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155843,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 233,
+            SectionEnd = 445,
+            SectionName = "Solo 1A\" and \"Solo 1B",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "They Finally Found Me",
+                Id = 650765,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "They Finally Found Me",
@@ -7474,6 +8311,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155844,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STAR_POWER_GENERATOR],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo 1",
+            MultipleSections = true,
+            NotesHitTarget = 301,
+            NotesHitTotal = 334,
+            SectionIndicies = [6, 7, 8, 9],
+            Metadata = AchievementMetadata(
+                Title = "A Fast Driver Such a Clean Machine",
+                Id = 650766,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "A Fast Driver Such a Clean Machine",
@@ -7598,6 +8450,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155845,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 368,
+            SectionEnd = 474,
+            SectionName = "Solo 1A\" and \"Solo 1B",
+            MultipleSections = true,
+            ColorShuffle = true,
+            Metadata = AchievementMetadata(
+                Title = "Never Get to Fall in Love, Never Get to Be Cool",
+                Id = 650767,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Never Get to Fall in Love, Never Get to Be Cool",
@@ -7722,6 +8589,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155846,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_BASS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "Then I Found Something That Changed It All…",
+                Id = 650768,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Then I Found Something That Changed It All…",
@@ -7832,6 +8709,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155847,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_NOVA, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 10.500,
+            Metadata = AchievementMetadata(
+                Title = "The Benevolent Wisdom of the Priests",
+                Id = 650769,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "The Benevolent Wisdom of the Priests",
@@ -7908,6 +8796,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155848,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            HyperSpeed = 3,
+            Metadata = AchievementMetadata(
+                Title = "See How It Sings like a Sad Heart",
+                Id = 650770,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "See How It Sings like a Sad Heart",
@@ -8018,6 +8917,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155849,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STAR_POWER_AMPLIFIER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Destruction Solo",
+            MultipleSections = true,
+            NotesHitTarget = 315,
+            NotesHitTotal = 340,
+            SectionIndicies = [7, 8, 9, 10],
+            Metadata = AchievementMetadata(
+                Title = "A Circle of Grim, Expressionless Faces",
+                Id = 650771,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "A Circle of Grim, Expressionless Faces",
@@ -8137,6 +9051,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155850,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "As He Stood at the Summit of the Staircase",
+                Id = 650772,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "As He Stood at the Summit of the Staircase",
@@ -8247,6 +9171,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155851,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Lamentful Solo",
+            MultipleSections = true,
+            NotesHitTarget = 194,
+            NotesHitTotal = 201,
+            SectionIndicies = [4, 5, 6],
+            Metadata = AchievementMetadata(
+                Title = "My Last Refuge in My Total Despair",
+                Id = 650773,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "My Last Refuge in My Total Despair",
@@ -8357,6 +9296,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155852,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Final battle!\", \"One last push!\", and \"They have assummed...",
+            MultipleSections = true,
+            NotesHitTarget = 271,
+            NotesHitTotal = 281,
+            SectionIndicies = [8, 9, 10],
+            Metadata = AchievementMetadata(
+                Title = "The Bleakness of Megadon",
+                Id = 650774,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "The Bleakness of Megadon",
@@ -8467,6 +9421,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155853,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 14.000,
+            Metadata = AchievementMetadata(
+                Title = "That's When She Said, \"I Don't Hate You Boy\"",
+                Id = 650775,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "That's When She Said, \"I Don't Hate You Boy\"",
@@ -8591,6 +9556,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155854,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 528,
+            SectionEnd = 701,
+            SectionName = "Solo 2A\" and \"Solo 2B",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "Against a Wicked Counselor Such as I",
+                Id = 650776,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Against a Wicked Counselor Such as I",
@@ -8715,6 +9694,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155855,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 15.170,
+            Metadata = AchievementMetadata(
+                Title = "If She Keeps It Up, I Just Might Tell Her So",
+                Id = 650777,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "If She Keeps It Up, I Just Might Tell Her So",
@@ -8839,6 +9829,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155856,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Verse 3A\" and \"Verse 3B",
+            MultipleSections = true,
+            NotesHitTarget = 96,
+            NotesHitTotal = 100,
+            SectionIndicies = [7, 8],
+            Metadata = AchievementMetadata(
+                Title = "Your Head, Your Eyes, Your Head",
+                Id = 650778,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Your Head, Your Eyes, Your Head",
@@ -8954,6 +9959,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155857,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 270,
+            SectionEnd = 376,
+            SectionName = "Chorus Solo",
+            MultipleSections = false,
+            HyperSpeed = 2,
+            Metadata = AchievementMetadata(
+                Title = "I'm Gonna Work the Straw",
+                Id = 650779,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I'm Gonna Work the Straw",
@@ -9078,6 +10098,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155858,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 571,
+            SectionEnd = 869,
+            SectionName = "Solo 2",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "The Top Coat and Top Hat",
+                Id = 650780,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "The Top Coat and Top Hat",
@@ -9202,6 +10236,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155859,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 18.670,
+            Metadata = AchievementMetadata(
+                Title = "This Is a Wasteland Now",
+                Id = 650781,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "This Is a Wasteland Now",
@@ -9305,6 +10350,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155860,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 10.500,
+            Metadata = AchievementMetadata(
+                Title = "Liberty",
+                Id = 650782,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "Liberty",
@@ -9420,6 +10476,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155861,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 380,
+            SectionEnd = 449,
+            SectionName = "Save Mary Jane!",
+            MultipleSections = false,
+            HyperSpeed = 1,
+            Metadata = AchievementMetadata(
+                Title = "In the Chill of the Night",
+                Id = 650783,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "In the Chill of the Night",
@@ -9497,7 +10568,7 @@ GHWOR_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 581888,
-                    Points = 25 // TODO: This is the 4th highest song, and I've definitely given the rest 50.
+                    Points = 25 // DISCUSS: This is the 4th highest song, and I've definitely given the rest 50.
                 ),
                 StarChallengeAchievement = StarChallengeAchievementMetadata(
                     ChallengeIndicies = [7, 8]
@@ -9535,6 +10606,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155862,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_BASS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 17.500,
+            Metadata = AchievementMetadata(
+                Title = "I Bet She Don't Know You Can Bite like That",
+                Id = 650784,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Bet She Don't Know You Can Bite like That",
@@ -9650,6 +10732,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155863,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo",
+            MultipleSections = true,
+            NotesHitTarget = 660,
+            NotesHitTotal = 737,
+            SectionIndicies = [10, 11, 12],
+            Metadata = AchievementMetadata(
+                Title = "A Blitzkrieg Raining Down Evil",
+                Id = 650785,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "A Blitzkrieg Raining Down Evil",
@@ -9765,6 +10862,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155864,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_NOVA, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo 2\", \"Chorus 3\", and \"Outro",
+            MultipleSections = true,
+            NotesHitTarget = 189,
+            NotesHitTotal = 197,
+            SectionIndicies = [12, 13, 14, 15],
+            Metadata = AchievementMetadata(
+                Title = "Reassured That My Friends Will Reappear",
+                Id = 650786,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Reassured That My Friends Will Reappear",
@@ -9889,6 +11001,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155865,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000,
+            Metadata = AchievementMetadata(
+                Title = "One Bullet at a Time",
+                Id = 650787,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "One Bullet at a Time",
@@ -10008,6 +11131,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155866,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "Whet with Your Blood, I Sharpen My Sword",
+                Id = 650788,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 19,
             Metadata = AchievementMetadata(
                 Title = "Whet with Your Blood, I Sharpen My Sword",
@@ -10132,6 +11265,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155867,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 274,
+            SectionEnd = 386,
+            SectionName = "Interlude",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "It's Too Late, It's Too Soon, Or Is It?",
+                Id = 650789,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "It's Too Late, It's Too Soon, Or Is It?",
@@ -10247,6 +11394,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155868,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Bridge",
+            MultipleSections = true,
+            NotesHitTarget = 419,
+            NotesHitTotal = 439,
+            SectionIndicies = [7, 8, 9],
+            Metadata = AchievementMetadata(
+                Title = "This I Know the Risk Is Worth the Gain",
+                Id = 650790,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "This I Know the Risk Is Worth the Gain",
@@ -10362,6 +11524,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155869,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 24.000, // This might sound impossible but the SP lasts the whole song and an FC gets a 29.087x multiplier somehow. This gives enough wiggle room for about 30 notes missed.
+            Metadata = AchievementMetadata(
+                Title = "See, I'm So High to You, But Don't Fade Away",
+                Id = 650791,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "See, I'm So High to You, But Don't Fade Away",
@@ -10477,6 +11650,21 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155870,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Take It Away, CC",
+            MultipleSections = false,
+            NotesHitTarget = 120,
+            NotesHitTotal = 130,
+            SectionIndicies = [8],
+            Metadata = AchievementMetadata(
+                Title = "Just Blows Me Away",
+                Id = 650792,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Just Blows Me Away",
@@ -10592,6 +11780,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155871,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_BASS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            HyperSpeed = 2,
+            Metadata = AchievementMetadata(
+                Title = "If You Could Flick a Switch and Open Your Third Eye",
+                Id = 650793,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "If You Could Flick a Switch and Open Your Third Eye",
@@ -10716,6 +11915,16 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155872,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "Auf Dem Lande, Auf Dem Meer",
+                Id = 650794,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Auf Dem Lande, Auf Dem Meer",
@@ -10831,6 +12040,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155873,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 14.000,
+            Metadata = AchievementMetadata(
+                Title = "Your Life Is Trite and Jaded",
+                Id = 650795,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Your Life Is Trite and Jaded",
@@ -10946,6 +12166,17 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155874,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 15.500,
+            Metadata = AchievementMetadata(
+                Title = "For You, Things Seem to Turn Out Right",
+                Id = 650796,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "For You, Things Seem to Turn Out Right",
@@ -11070,6 +12301,20 @@ GHWOR_SONGS = [
         ),
         FullBandLeaderboardId = 155875,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 913,
+            SectionEnd = 1049,
+            SectionName = "Build It Up",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "I Put My Faith in God and My Trust in You",
+                Id = 650797,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Put My Faith in God and My Trust in You",
@@ -11180,6 +12425,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155876,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Chorus 2D",
+            MultipleSections = false,
+            NotesHitTarget = 315,
+            NotesHitTotal = 325,
+            SectionIndicies = [23],
+            Metadata = AchievementMetadata(
+                Title = "Hate If You Wanna Hate",
+                Id = 656573,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Hate If You Wanna Hate",
@@ -11282,6 +12542,16 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155877,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "Sunspots Have Faded",
+                Id = 656574,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Sunspots Have Faded",
@@ -11384,6 +12654,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155878,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA], // SP lasts the whole song, I got 23.237x on an FC.
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000,
+            Metadata = AchievementMetadata(
+                Title = "Sun Is Mine, Sun Is Mine",
+                Id = 656575,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Sun Is Mine, Sun Is Mine",
@@ -11486,6 +12767,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155879,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA], // I got 20.304x on an FC, but maybe there's better.
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 18.000,
+            Metadata = AchievementMetadata(
+                Title = "Wishing Though I Never Could",
+                Id = 656576,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Wishing Though I Never Could",
@@ -11588,6 +12880,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155880,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 113,
+            SectionEnd = 293,
+            SectionName = "Bridge",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "Blood in Your Eye",
+                Id = 656577,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Blood in Your Eye",
@@ -11681,6 +12987,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155881,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA], // SP lasts the whole song, I got 23.608x on a bot FC.
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000,
+            Metadata = AchievementMetadata(
+                Title = "I'm Losing What I Don't Deserve",
+                Id = 656578,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I'm Losing What I Don't Deserve",
@@ -11774,6 +13091,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155882,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            ColorShuffle = true,
+            Metadata = AchievementMetadata(
+                Title = "Memories in Cold Decay",
+                Id = 656579,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Memories in Cold Decay",
@@ -11832,6 +13160,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155883,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            HyperSpeed = 3,
+            Metadata = AchievementMetadata(
+                Title = "Love Keeps Us Kind",
+                Id = 656580,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Love Keeps Us Kind",
@@ -11925,6 +13264,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155884,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330,
+            Metadata = AchievementMetadata(
+                Title = "We're Living at the Mercy of the Pain and the Fear",
+                Id = 656581,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "We're Living at the Mercy of the Pain and the Fear",
@@ -12018,6 +13368,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155885,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Outro Solo",
+            MultipleSections = false,
+            NotesHitTarget = 114,
+            NotesHitTotal = 118,
+            SectionIndicies = [11],
+            Metadata = AchievementMetadata(
+                Title = "We, the Animals, Take Control",
+                Id = 656582,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "We, the Animals, Take Control",
@@ -12111,6 +13476,19 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155886,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_BASS,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            NotesHitTarget = 800,
+            NotesHitTotal = 815,
+            SectionIndicies = [],
+            Metadata = AchievementMetadata(
+                Title = "It's the Pelvic Thrust That Really Drives You Insane",
+                Id = 656583,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "It's the Pelvic Thrust That Really Drives You Insane",
@@ -12204,6 +13582,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155887,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            ColorShuffle = true,
+            Metadata = AchievementMetadata(
+                Title = "From Transexual, Transylvania",
+                Id = 656584,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "From Transexual, Transylvania",
@@ -12297,6 +13686,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155888,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 322,
+            SectionEnd = 471,
+            SectionName = "Verse 2A\" and \"Verse 2B",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "Really Love That Rock and Roll",
+                Id = 656585,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Really Love That Rock and Roll",
@@ -12390,6 +13793,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155889,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 821,
+            SectionEnd = 905,
+            SectionName = "Drum Solo",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "Maybe as His Skies Are Wide",
+                Id = 656586,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Maybe as His Skies Are Wide",
@@ -12492,6 +13909,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155890,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo",
+            MultipleSections = false,
+            NotesHitTarget = 92,
+            NotesHitTotal = 95,
+            SectionIndicies = [14],
+            Metadata = AchievementMetadata(
+                Title = "Tires Spitting Gravel, I Commit My Weekly Crime",
+                Id = 656587,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Tires Spitting Gravel, I Commit My Weekly Crime",
@@ -12594,6 +14026,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155891,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA], // SP will drop in the choruses, but an FC gets to 21.829x. It's a hard chart though to maintain a streak.
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330,
+            Metadata = AchievementMetadata(
+                Title = "The Real Relation, The Underlying Theme",
+                Id = 656588,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "The Real Relation, The Underlying Theme",
@@ -12696,6 +14139,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155892,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Outro-Solo A\" and \"Outro-Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 167,
+            NotesHitTotal = 175,
+            SectionIndicies = [15, 16],
+            Metadata = AchievementMetadata(
+                Title = "We Carry Our Vision Wherever We Go",
+                Id = 656589,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "We Carry Our Vision Wherever We Go",
@@ -12789,6 +14247,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155893,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 587,
+            SectionEnd = 697,
+            SectionName = "Outro",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "Those Starved Dogs Howling",
+                Id = 656590,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Those Starved Dogs Howling",
@@ -12865,6 +14337,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155894,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo A\" and \"Guitar Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 273,
+            NotesHitTotal = 291,
+            SectionIndicies = [10, 11],
+            Metadata = AchievementMetadata(
+                Title = "Back from Cali",
+                Id = 656591,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Back from Cali",
@@ -12958,6 +14445,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155895,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo",
+            MultipleSections = true,
+            NotesHitTarget = 324,
+            NotesHitTotal = 346,
+            SectionIndicies = [14, 15, 16, 17],
+            Metadata = AchievementMetadata(
+                Title = "That Life with a New Peace of Mind",
+                Id = 656592,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "That Life with a New Peace of Mind",
@@ -13051,6 +14553,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155896,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_BASS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            HyperSpeed = 2,
+            Metadata = AchievementMetadata(
+                Title = "Respected, Selected, Call Collected",
+                Id = 656593,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Respected, Selected, Call Collected",
@@ -13144,6 +14657,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155897,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STAR_POWER_AMPLIFIER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo 2A\" and \"Guitar Solo 2B",
+            MultipleSections = true,
+            NotesHitTarget = 143,
+            NotesHitTotal = 150,
+            SectionIndicies = [12, 13],
+            Metadata = AchievementMetadata(
+                Title = "I Don't Wanna Break These Chains",
+                Id = 656594,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Don't Wanna Break These Chains",
@@ -13237,6 +14765,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155898,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 12.840,
+            Metadata = AchievementMetadata(
+                Title = "Lock the Cellar Door",
+                Id = 656595,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Lock the Cellar Door",
@@ -13330,6 +14869,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155899,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo A\" and \"Guitar Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 197,
+            NotesHitTotal = 203,
+            SectionIndicies = [5, 6],
+            Metadata = AchievementMetadata(
+                Title = "Love's Gonna Find a Way Back to You",
+                Id = 656596,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Love's Gonna Find a Way Back to You",
@@ -13423,6 +14977,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155900,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 367,
+            SectionEnd = 433,
+            SectionName = "Guitar Solo",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "These Pigs Are After Me, After You",
+                Id = 656597,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "These Pigs Are After Me, After You",
@@ -13516,6 +15084,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155901,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 14.000,
+            Metadata = AchievementMetadata(
+                Title = "The Anthem Won't Explain It",
+                Id = 656598,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "The Anthem Won't Explain It",
@@ -13609,6 +15188,16 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155902,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "All Teenagers Scare the Living S*** Out of Me",
+                Id = 656599,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "All Teenagers Scare the Living S*** Out of Me",
@@ -13702,6 +15291,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155903,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA], // SP lasts almost the whole song, I got 21.873x on a -3.
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 20.000,
+            Metadata = AchievementMetadata(
+                Title = "Got My Arms Around",
+                Id = 656600,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Got My Arms Around",
@@ -13804,6 +15404,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155904,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA], // SP lasts almost the whole song, I got 22.181x on a -1.
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000,
+            Metadata = AchievementMetadata(
+                Title = "So Long and Goodnight",
+                Id = 656601,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "So Long and Goodnight",
@@ -13897,6 +15508,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155905,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 805,
+            SectionEnd = 965,
+            SectionName = "Solo",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "You Could Hide Beside Me, Maybe for a While",
+                Id = 656602,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "You Could Hide Beside Me, Maybe for a While",
@@ -13999,6 +15624,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155906,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 12.840,
+            Metadata = AchievementMetadata(
+                Title = "If I Was Someone Else, Would This All Fall Apart?",
+                Id = 656603,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "If I Was Someone Else, Would This All Fall Apart?",
@@ -14092,6 +15728,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155907,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            HyperSpeed = 2,
+            Metadata = AchievementMetadata(
+                Title = "You Wore a Shirt of Violent Green",
+                Id = 656604,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "You Wore a Shirt of Violent Green",
@@ -14185,6 +15832,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155908,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 15.000,
+            Metadata = AchievementMetadata(
+                Title = "This Surely Is a Dream",
+                Id = 656605,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "This Surely Is a Dream",
@@ -14278,6 +15936,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155909,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000, // It's tight, it requires an FC (not too hard), some extended sustain exploits, and whammying in the sustains on other parts. But it's also a 4/10 song so I think it's very achievable for this class of challenge.
+            Metadata = AchievementMetadata(
+                Title = "Say a Prayer for Me",
+                Id = 656606,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Say a Prayer for Me",
@@ -14371,6 +16040,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155910,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 18.670, // This might be tough, it's a fairly involved chart, but you can 20-star it on an FC so this gives a bit of wiggle room.
+            Metadata = AchievementMetadata(
+                Title = "Everybody's Gonna Move Their Feet",
+                Id = 656607,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Everybody's Gonna Move Their Feet",
@@ -14408,7 +16088,7 @@ GHWOR_DLC_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 582079,
-                    Points = 25 // TODO: This is borderline 10 but I feel it's got some tougher solos.
+                    Points = 25 // DISCUSS: This is borderline 10 but I feel it's got some tougher solos.
                 ),
                 QuickplayLeaderboardId = 154181,
                 PowerChallengeScoreLeaderboardId = 154182,
@@ -14473,6 +16153,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155911,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo A\" and \"Guitar Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 154,
+            NotesHitTotal = 161,
+            SectionIndicies = [9, 10],
+            Metadata = AchievementMetadata(
+                Title = "I've Got the Cure You're Thinking Of",
+                Id = 656608,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I've Got the Cure You're Thinking Of",
@@ -14575,6 +16270,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155912,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_AMPLIFIER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330,
+            Metadata = AchievementMetadata(
+                Title = "Show Me the Power",
+                Id = 656609,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Show Me the Power",
@@ -14638,7 +16344,7 @@ GHWOR_DLC_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 582089,
-                    Points = 25 // TODO: This is borderline 10 because it ends well before the song is done, but the notes are short and slidey.
+                    Points = 25 // DISCUSS: This is borderline 10 because it ends well before the song is done, but the notes are short and slidey.
                 ),
                 QuickplayLeaderboardId = 154212,
                 PowerChallengeScoreLeaderboardId = 154213,
@@ -14668,6 +16374,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155913,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000, // An FC will carry this to a 25.071x multiplier (there's so many accent notes), so it's quite straightforward if an exercise.
+            Metadata = AchievementMetadata(
+                Title = "You Get Me Closer to God",
+                Id = 656610,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "You Get Me Closer to God",
@@ -14770,6 +16487,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155914,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 13.000,
+            Metadata = AchievementMetadata(
+                Title = "Do You Wanna Change It?",
+                Id = 656611,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Do You Wanna Change It?",
@@ -14872,6 +16600,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155915,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000, // An FC will carry this to a 25.200x multiplier easily.
+            Metadata = AchievementMetadata(
+                Title = "I'd Rather Die than Give You Control",
+                Id = 656612,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I'd Rather Die than Give You Control",
@@ -14974,6 +16713,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155916,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.33, // I got an FC with 18.339x.
+            Metadata = AchievementMetadata(
+                Title = "I Guess It's Okay I Puked the Day Away",
+                Id = 656613,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Guess It's Okay I Puked the Day Away",
@@ -15067,6 +16817,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155917,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330, // I got -11 but still got 16.938x.
+            Metadata = AchievementMetadata(
+                Title = "I Am the Cross-Bearer in the Cross-Hairs",
+                Id = 656614,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Am the Cross-Bearer in the Cross-Hairs",
@@ -15160,6 +16921,18 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155918,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            HyperSpeed = 1,
+            ColorShuffle = true,
+            Metadata = AchievementMetadata(
+                Title = "I Wish I Could Breathe",
+                Id = 656615,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Wish I Could Breathe",
@@ -15262,6 +17035,16 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155919,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "Come on and Show Them Your Love",
+                Id = 656616,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Come on and Show Them Your Love",
@@ -15355,6 +17138,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155920,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 570,
+            SectionEnd = 887,
+            SectionName = "Solo A\", \"Solo B\", and \"Solo C",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "Hopes up High and Your Head Down Low",
+                Id = 656617,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Hopes up High and Your Head Down Low",
@@ -15448,6 +17245,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155921,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            HyperSpeed = 1,
+            Metadata = AchievementMetadata(
+                Title = "I'm Gonna Break",
+                Id = 656618,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I'm Gonna Break",
@@ -15550,6 +17358,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155922,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 18.670,
+            Metadata = AchievementMetadata(
+                Title = "I Hold My Cards to My Chest",
+                Id = 656619,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Hold My Cards to My Chest",
@@ -15643,6 +17462,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155923,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 17.500,
+            Metadata = AchievementMetadata(
+                Title = "Meet Me Out past the Train Tracks",
+                Id = 656620,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Meet Me Out past the Train Tracks",
@@ -15736,6 +17566,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155924,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_MULTIPLIER_EXTENDER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Keyboard Solo\" and \"Guitar Solo",
+            MultipleSections = true,
+            NotesHitTarget = 210,
+            NotesHitTotal = 216,
+            SectionIndicies = [19, 20, 21, 22],
+            Metadata = AchievementMetadata(
+                Title = "All the Pain Inside Will Fade",
+                Id = 656621,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "All the Pain Inside Will Fade",
@@ -15838,6 +17683,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155925,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT, // I was tempted to do average multiplier with Multiplier Extender and SP Generator but the solo is tough enough.
+            SectionName = "Guitar Solo\" and \"Keyboard Solo",
+            MultipleSections = true,
+            NotesHitTarget = 291,
+            NotesHitTotal = 320,
+            SectionIndicies = [17, 18, 19, 20],
+            Metadata = AchievementMetadata(
+                Title = "As Long as the Twilight Veils",
+                Id = 656622,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "As Long as the Twilight Veils",
@@ -15940,6 +17800,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155926,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 24.000, // An FC got me 32.979x, SP lasts the whole song (you'll hit 21x before the solo), Expert+ notes really throw this off.
+            Metadata = AchievementMetadata(
+                Title = "Hungover, But I'll Do It Again",
+                Id = 656623,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Hungover, But I'll Do It Again",
@@ -16042,6 +17913,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155927,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Guitar Solo\" and \"Keyboard Solo",
+            MultipleSections = true,
+            NotesHitTarget = 165,
+            NotesHitTotal = 177,
+            SectionIndicies = [17, 18],
+            Metadata = AchievementMetadata(
+                Title = "Future's Calling Us",
+                Id = 656624,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Future's Calling Us",
@@ -16135,6 +18021,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155928,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo A\" and \"Solo B",
+            MultipleSections = true,
+            NotesHitTarget = 99,
+            NotesHitTotal = 104,
+            SectionIndicies = [14, 15],
+            Metadata = AchievementMetadata(
+                Title = "Pseudo-Morals Work Real Well",
+                Id = 656625,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Pseudo-Morals Work Real Well",
@@ -16228,6 +18129,16 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155929,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "You Were from a Perfect World",
+                Id = 656626,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "You Were from a Perfect World",
@@ -16321,6 +18232,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155930,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000, // The Star Power lasts the whole song, gets about 23.311 on a full combo.
+            Metadata = AchievementMetadata(
+                Title = "Make Your Victim My Head",
+                Id = 656627,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Make Your Victim My Head",
@@ -16349,7 +18271,7 @@ GHWOR_DLC_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 582159,
-                    Points = 10 // TODO: This feels borderline 25.
+                    Points = 10 // DISCUSS: This feels borderline 25.
                 ),
                 QuickplayLeaderboardId = 154430,
                 PowerChallengeScoreLeaderboardId = 154431,
@@ -16414,6 +18336,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155931,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 804,
+            SectionEnd = 985,
+            SectionName = "Guitar Solo A\" and \"Guitar Solo B",
+            MultipleSections = true,
+            Metadata = AchievementMetadata(
+                Title = "Now You See Your Crime for Every Miracle",
+                Id = 656628,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Now You See Your Crime for Every Miracle",
@@ -16494,7 +18430,7 @@ GHWOR_DLC_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 582166,
-                    Points = 25 // TODO: This feels borderline 10.
+                    Points = 25 // DISCUSS: This feels borderline 10.
                 ),
                 QuickplayLeaderboardId = 154451,
                 PowerChallengeScoreLeaderboardId = 154452,
@@ -16507,6 +18443,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155932,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo",
+            MultipleSections = true,
+            NotesHitTarget = 200,
+            NotesHitTotal = 225,
+            SectionIndicies = [8, 9, 10, 11],
+            Metadata = AchievementMetadata(
+                Title = "The Undying Gods of Death",
+                Id = 656629,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "The Undying Gods of Death",
@@ -16609,6 +18560,21 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155933,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_NOTES_HIT,
+            SectionName = "Solo",
+            MultipleSections = true,
+            NotesHitTarget = 320,
+            NotesHitTotal = 352,
+            SectionIndicies = [15, 16, 17, 18, 19, 20, 21],
+            Metadata = AchievementMetadata(
+                Title = "A Vision Sent for the Heavens to See",
+                Id = 656630,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "A Vision Sent for the Heavens to See",
@@ -16711,6 +18677,20 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155934,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_CROWD_HYPER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            SectionStart = 0,
+            SectionEnd = 159,
+            SectionName = "Intro Solo",
+            MultipleSections = false,
+            Metadata = AchievementMetadata(
+                Title = "God in My Hands, Staring Down on Me",
+                Id = 656631,
+                Points = 10
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "God in My Hands, Staring Down on Me",
@@ -16813,6 +18793,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155935,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 14.000,
+            Metadata = AchievementMetadata(
+                Title = "Now I'm Done with You",
+                Id = 656632,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Now I'm Done with You",
@@ -16906,6 +18897,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155936,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330, // This cuts out a lot but you should still be able to get a solid score out of this.
+            Metadata = AchievementMetadata(
+                Title = "No More Livin' Life Behind a Shadow",
+                Id = 656633,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "No More Livin' Life Behind a Shadow",
@@ -16961,7 +18963,7 @@ GHWOR_DLC_SONGS = [
                 ),
                 FullComboAchievementMetadata = AchievementMetadata(
                     Id = 582184,
-                    Points = 10 // TODO: There's two rather fast drum rolls that might make this more a 25.
+                    Points = 10 // DISCUSS: There's two rather fast drum rolls that might make this more a 25.
                 ),
                 QuickplayLeaderboardId = 154509,
                 PowerChallengeScoreLeaderboardId = 154510,
@@ -17008,6 +19010,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155937,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330,
+            Metadata = AchievementMetadata(
+                Title = "Maybe I'm the One",
+                Id = 656634,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Maybe I'm the One",
@@ -17110,6 +19123,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155938,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000,
+            Metadata = AchievementMetadata(
+                Title = "Die Young and Save Yourself",
+                Id = 656635,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Die Young and Save Yourself",
@@ -17212,6 +19236,16 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155939,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_MULTIPLIER_EXTENDER, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "Back Off, I'll Take You On",
+                Id = 656636,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Back Off, I'll Take You On",
@@ -17305,6 +19339,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155940,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 11.670,
+            Metadata = AchievementMetadata(
+                Title = "I Think She's Serious",
+                Id = 656637,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Think She's Serious",
@@ -17407,6 +19452,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155941,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330,
+            Metadata = AchievementMetadata(
+                Title = "Wash Away the Rain",
+                Id = 656638,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Wash Away the Rain",
@@ -17509,6 +19565,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155942,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 14.000,
+            Metadata = AchievementMetadata(
+                Title = "I Just Keep Hopin'",
+                Id = 656639,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I Just Keep Hopin'",
@@ -17602,6 +19669,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155943,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000, // The Star Power lasts the whole song, gets about 23.707x on a full combo.
+            Metadata = AchievementMetadata(
+                Title = "There Will Be Sorrow No More",
+                Id = 656640,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "There Will Be Sorrow No More",
@@ -17695,6 +19773,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155944,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_VOCALS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 14.000,
+            Metadata = AchievementMetadata(
+                Title = "Glaciers Melting in the Dead of Night",
+                Id = 656641,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Glaciers Melting in the Dead of Night",
@@ -17797,6 +19886,16 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155945,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_STREAK_GUARDIAN],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_STREAK_HELD,
+            Metadata = AchievementMetadata(
+                Title = "I've Been Up, But Mostly Down",
+                Id = 656642,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I've Been Up, But Mostly Down",
@@ -17899,6 +19998,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155946,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 15.170,
+            Metadata = AchievementMetadata(
+                Title = "Your Life, It Ain't Worth Wasting Mine On",
+                Id = 656643,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Your Life, It Ain't Worth Wasting Mine On",
@@ -18001,6 +20111,16 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155947,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "This Life Belongs to Me",
+                Id = 656644,
+                Points = 4
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "This Life Belongs to Me",
@@ -18103,6 +20223,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155948,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330, // The Star Power really lasts just about the chorus each time you get it, but perfectionism is tough.
+            Metadata = AchievementMetadata(
+                Title = "You Treat Me Just like Another Stranger",
+                Id = 656645,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "You Treat Me Just like Another Stranger",
@@ -18196,6 +20327,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155949,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 17.000, // The chorus gives a lot of points, but the rest of the song will drop the SP a tonne.
+            Metadata = AchievementMetadata(
+                Title = "That's What You Get When You Let Your Heart Win",
+                Id = 656646,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "That's What You Get When You Let Your Heart Win",
@@ -18289,6 +20431,16 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155950,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_SPEED_FREAK, POWER_CROWD_HYPER],
+            Instrument = INSTRUMENT_DRUMS,
+            ChallengeType = POWER_CHALLENGE_TARGET_GREEN_ROCK_METER,
+            Metadata = AchievementMetadata(
+                Title = "Come Together with Your Hands",
+                Id = 656647,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "Come Together with Your Hands",
@@ -18391,6 +20543,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155951,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 21.000,
+            Metadata = AchievementMetadata(
+                Title = "I'm Not Getting Under Your Landslide",
+                Id = 656648,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "I'm Not Getting Under Your Landslide",
@@ -18484,6 +20647,17 @@ GHWOR_DLC_SONGS = [
         ),
         FullBandLeaderboardId = 155952,
         PowerChallengeAchievement = PowerChallengeAchievementMetadata(
+            Powers = [POWER_STAR_POWER_GENERATOR, POWER_STAR_POWER_NOVA],
+            Instrument = INSTRUMENT_GUITAR,
+            ChallengeType = POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER,
+            AverageMultiplierTarget = 16.330,
+            Metadata = AchievementMetadata(
+                Title = "You'll See Who You Really Are",
+                Id = 656649,
+                Points = 5
+            )
+        ),
+        VoidPowerChallengeAchievement = VoidPowerChallengeAchievementMetadata(
             StarTarget = 18,
             Metadata = AchievementMetadata(
                 Title = "You'll See Who You Really Are",
@@ -35426,6 +37600,8 @@ function number_of_active_players() => dword_be(NUMBER_OF_ACTIVE_PLAYERS_ADDR)
 
 class Player {
     StartAddress = 0x00000000
+    NotesHitInSectionAddress = 0x00000000
+    NotesPassedInSectionAddress = 0x00000000
 
     function IsActiveValue() => dword_be(this.StartAddress + 0x06b0)
     function IsActive() => dword_be(this.StartAddress + 0x06b0) == 1
@@ -35434,9 +37610,12 @@ class Player {
     function Instrument() => dword_be(this.StartAddress + 0x062c)
     function Score() => float_be(this.StartAddress + 0x07e0)
     function Streak() => dword_be(this.StartAddress + 0x06e4)
+    function StarPower() => float_be(this.StartAddress + 0x06ac)
+    function IsStarPowerOnRaw() => dword_be(this.StartAddress + 0x06bc)
     function BotValue() => dword_be(this.StartAddress + 0x06ec)
     function IsBot() => this.BotValue() == 1
     function Health() => float_be(this.StartAddress + 0x0bf8)
+    function LowestHealth() => float_be(this.StartAddress + 0x0c00)
     function NoteShuffleCheatValue() => dword_be(this.StartAddress + 0x0c48)
     function IsNoteShuffleCheatOn() => this.NoteShuffleCheatValue() == 1
     function MirrorModeCheatValue() => dword_be(this.StartAddress + 0x0c4c)
@@ -35453,6 +37632,9 @@ class Player {
     function NotesPassed() => dword_be(this.StartAddress + 0x082c)
     function HighestStreak() => dword_be(this.StartAddress + 0x083c)
     function NotesInChart() => dword_be(this.StartAddress + 0x0868)
+    function CurrentStars() => float_be(this.StartAddress + 0x0880)
+    function StarPowerPhrasesHit() => dword_be(this.StartAddress + 0x0888)
+    function ProfileStars() => dword_be(this.StartAddress + 0x08f8)
     function StarPowerMax() => dword_be(this.StartAddress + 0x0948)
     function MinimumStreak() => dword_be(this.StartAddress + 0x0958)
     function JohnnyStars() => dword_be(this.StartAddress + 0x0968)
@@ -35464,17 +37646,25 @@ class Player {
     function VocalPhrasesHit() => float_be(this.StartAddress + 0x0aa8)
     function VocalPhrasesPassed() => float_be(this.StartAddress + 0x0abc)
     function VocalPhrasesInChart() => float_be(this.StartAddress + 0x0acc)
+    function ColorShuffleValue() => dword_be(this.StartAddress + 0x0c50)
+    function IsColorShuffleOn() => this.ColorShuffleValue() == 1
+    function HyperSpeed() => dword_be(this.StartAddress + 0x0c78)
     function AreCheatsOn() => this.BotValue() + this.NoteShuffleCheatValue() + this.MirrorModeCheatValue() + this.AllTapsCheatValue() + this.AutoKickCheatValue() + this.AllHOPOsCheatValue() + this.FreeDrumCheatValue() >= 1
     function RichPresenceActiveWithCheats() => (this.BotValue() + this.NoteShuffleCheatValue() + this.MirrorModeCheatValue() + this.AllTapsCheatValue() + this.AutoKickCheatValue() + this.AllHOPOsCheatValue() + this.FreeDrumCheatValue()) * this.IsActiveValue()
     function AreNoPowersOn() => this.StarPowerMax() == 2 && this.MinimumStreak() == 1 && this.StarPowerGain() == 1.0 && this.StarPowerEarnedPerStreak() == 0.0 && this.RockMeterStartOverride() == 0.0 && this.StreakGuardianShields() == 0 && this.Multiplier(5) == 0
     function ArePowersOn() => (this.StarPowerMax() + this.MinimumStreak() + this.StarPowerGain() + this.StarPowerEarnedPerStreak() + this.RockMeterStartOverride() + this.StreakGuardianShields() + this.Multiplier(5)) != 4
-    // TODO: Ankhs are global rather than per player. We can ignore ankh checking though as the only time the power is active with no other powers is in Quest mode.
+    // INFO: Ankhs are global rather than per player. We can ignore ankh checking though as the only time the power is active with no other powers is in Quest mode.
+    function NotesHitInSection(x) => dword_be(this.NotesHitInSectionAddress + (x * 4))
+    function NotesPassedInSection(x) => dword_be(this.NotesPassedInSectionAddress + (x * 4))
 }
 
-PLAYER_1 = Player(0x12c4d7e0)
-PLAYER_2 = Player(0x12c55ad8)
-PLAYER_3 = Player(0x12c5ddd0)
-PLAYER_4 = Player(0x12c660c8)
+PLAYER_1 = Player(0x12c4d7e0, 0x12620b98, 0x12620ed8)
+PLAYER_2 = Player(0x12c55ad8, 0x12621218, 0x12621558)
+PLAYER_3 = Player(0x12c5ddd0, 0x12621898, 0x12621bd8)
+PLAYER_4 = Player(0x12c660c8, 0x12621f18, 0x12622258)
+
+LEADER_PLAYER_ID_ADDR = 0x00691310
+function leader_player_id() => dword_be(LEADER_PLAYER_ID_ADDR)
 
 BAND_SCORE_ADDR = 0x00cd0d58
 function band_score() => dword_be(BAND_SCORE_ADDR)
@@ -35482,10 +37672,7 @@ function band_score() => dword_be(BAND_SCORE_ADDR)
 BAND_STARS_ADDR = 0x12c8f5e4
 function band_stars() => dword_be(BAND_STARS_ADDR)
 
-BAND_STARS_WITH_100_PERCENT_STAR_ADDR = 0x12c12f78
-function band_stars_with_100_percent_star() => dword_be(virtual_to_ra_address(dword_be(virtual_to_ra_address(dword_be(virtual_to_ra_address(dword_be(BAND_STARS_WITH_100_PERCENT_STAR_ADDR)) + 0x11da9c8c)) + 0x08)) + 0x14)
-
-BAND_STARS_PROGRESS_ADDR = 0x00cd0d60
+BAND_STARS_PROGRESS_ADDR = 0x12c8f600
 function band_stars_progress() => float_be(BAND_STARS_PROGRESS_ADDR)
 
 BAND_STREAK_ADDR = 0x00e7e354
@@ -35493,32 +37680,6 @@ function band_streak() => dword_be(BAND_STREAK_ADDR)
 
 ANKH_SLOTS_ADDR = 0x12c8f63c
 function ankh_slots() => dword_be(ANKH_SLOTS_ADDR)
-
-function are_no_powers_active_for_player(player) { 
-    return player.IsActive()
-        && player.StarPowerMax() == 2
-        && player.MinimumStreak() == 1
-        && player.JohnnyStars() == 1
-        && player.StarPowerGain() == 1.0
-        && player.StarPowerEarnedPerStreak() == 0.0
-        && player.RockMeterStartOverride() == 0.0
-        && player.StreakGuardianShields() == 0
-        && player.Multiplier(5) == 0
-        && ankh_slots() == 0
-}
-
-
-function are_no_powers_active() { 
-    return PLAYER_1.StarPowerMax() == 2
-        && PLAYER_1.MinimumStreak() == 1
-        && PLAYER_1.JohnnyStars() == 1
-        && PLAYER_1.StarPowerGain() == 1.0
-        && PLAYER_1.StarPowerEarnedPerStreak() == 0.0
-        && PLAYER_1.RockMeterStartOverride() == 0.0
-        && PLAYER_1.StreakGuardianShields() == 0
-        && PLAYER_1.Multiplier(5) == 0
-        && ankh_slots() == 0
-}
 
 function are_all_powers_active_for_player(player) {
     return player.IsActive()
@@ -35541,12 +37702,7 @@ function are_at_least_two_powers_active_for_player(player) {
 
 IS_IN_QUICKPLAY_CHALLENGE_ADDR = 0x12bd51f4
 ACTIVE_CHALLENGE_ID_ADDR = 0x12b3ad44
-// TODO: This needs to handle any player having powers.
-function in_power_challenge() => !are_no_powers_active() && dword_be(virtual_to_ra_address(dword_be(ACTIVE_CHALLENGE_ID_ADDR)) + 0xc) == 0x6e9c0358
-// function in_power_challenge() => dword_be(IS_IN_QUICKPLAY_CHALLENGE_ADDR) == 0x01 && dword_be(virtual_to_ra_address(dword_be(ACTIVE_CHALLENGE_ID_ADDR)) + 0xc) == 0x6e9c0358
-
-PROFILE_STARS_ADDR = 0x12c4e0d8
-function profile_stars() => dword_be(PROFILE_STARS_ADDR)
+function in_power_challenge() => ((PLAYER_1.IsActive() && PLAYER_1.ArePowersOn()) || (PLAYER_2.IsActive() && PLAYER_2.ArePowersOn()) || (PLAYER_3.IsActive() && PLAYER_3.ArePowersOn()) || (PLAYER_4.IsActive() && PLAYER_4.ArePowersOn())) && dword_be(virtual_to_ra_address(dword_be(ACTIVE_CHALLENGE_ID_ADDR)) + 0xc) == 0x6e9c0358
 
 // #endregion
 
@@ -35556,10 +37712,6 @@ NO_FAIL_CHEAT_ADDR = 0x12b4e0e4
 function no_fail_value() => dword_be(virtual_to_ra_address(dword_be(NO_FAIL_CHEAT_ADDR)) + 0xc)
 function is_no_fail_on() => dword_be(virtual_to_ra_address(dword_be(NO_FAIL_CHEAT_ADDR)) + 0xc) == 1
 
-YOU_ROCK_DETECTOR_ADDR = 0x006a7fcc
-// function is_you_rock_reached() => dword_be(YOU_ROCK_DETECTOR_ADDR) == 0x6361725f
-
-// END_SONG_DETECTOR_QUICKPLAY_ADDR = 0x00beeb5c
 END_SONG_DETECTOR_QUICKPLAY_ADDR = 0x12b502a8
 function end_song_detector_quickplay() => dword_be(virtual_to_ra_address(dword_be(END_SONG_DETECTOR_QUICKPLAY_ADDR)) + 0xc)
 function is_you_rock_reached_quickplay() => end_song_detector_quickplay() == (prev(end_song_detector_quickplay()) + 1)
@@ -35592,7 +37744,163 @@ function quest_dominate_trigger(song) {
         && player_trigger_whens
 }
 
-function power_challenge_star_trigger(song, stars) {
+function power_challenge_trigger(song) {
+    metadata = song.PowerChallengeAchievement
+    target_difficulty = DIFFICULTY_EXPERT
+    instrument_metadata = array_filter(song.Instruments, i => i.Instrument == metadata.Instrument)[0]
+    if (instrument_metadata.ExpertPlusAvailable) {
+        target_difficulty = DIFFICULTY_EXPERT_PLUS
+    }
+    song_setup_whens = number_of_active_players() == 1
+        && song_id() == song.Id
+        && is_in_quickplay_mode()
+        && !is_no_fail_on()
+        && !are_leaderboards_disabled_due_to_pausing()
+    player_trigger_whens = always_false()
+    for player in [PLAYER_1, PLAYER_2, PLAYER_3, PLAYER_4] {
+        this_player_setup_whens = (
+            player.IsActive()
+            && player.Difficulty() == target_difficulty
+            && player.Instrument() == instrument_metadata.Instrument
+            && !player.AreCheatsOn()
+            && player.ArePowersOn()
+            && song_setup_whens
+        )
+
+        if (array_contains(metadata.Powers, POWER_RESURRECTOR)) {
+            this_player_setup_whens = this_player_setup_whens && ankh_slots() != 0
+        }
+        if (array_contains(metadata.Powers, POWER_SPEED_FREAK)) {
+            this_player_setup_whens = this_player_setup_whens && player.MinimumStreak() == 2
+        }
+        if (array_contains(metadata.Powers, POWER_STAR_POWER_GENERATOR)) {
+            this_player_setup_whens = this_player_setup_whens && player.StarPowerEarnedPerStreak() != 0.0
+        }
+        if (array_contains(metadata.Powers, POWER_CROWD_HYPER)) {
+            this_player_setup_whens = this_player_setup_whens && player.RockMeterStartOverride() != 0.0
+        }
+        if (array_contains(metadata.Powers, POWER_STAR_POWER_AMPLIFIER)) {
+            this_player_setup_whens = this_player_setup_whens && player.StarPowerGain() != 1.0
+        }
+        if (array_contains(metadata.Powers, POWER_STAR_POWER_NOVA)) {
+            this_player_setup_whens = this_player_setup_whens && player.StarPowerMax() != 2.0
+        }
+        if (array_contains(metadata.Powers, POWER_MULTIPLIER_EXTENDER)) {
+            this_player_setup_whens = this_player_setup_whens && player.Multiplier(5) != 0.0
+        }
+        if (array_contains(metadata.Powers, POWER_STREAK_GUARDIAN)) {
+            this_player_setup_whens = this_player_setup_whens && player.StreakGuardianShields() != 0
+        }
+        if (metadata.HyperSpeed != -1) {
+            this_player_setup_whens = this_player_setup_whens && player.HyperSpeed() >= metadata.HyperSpeed
+        }
+        if (metadata.ColorShuffle == true) {
+            this_player_setup_whens = this_player_setup_whens && player.IsColorShuffleOn()
+        }
+
+        if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER) {
+            this_player_trigger_whens = trigger_when(
+                is_you_rock_reached_quickplay()
+                    && player.Score() >= (instrument_metadata.ExpertBaseScore * metadata.AverageMultiplierTarget)
+                ) && this_player_setup_whens
+        } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_STREAK_HELD) {
+            range_condition = always_true()
+            if (metadata.SectionStart != -1) {
+                range_condition = range_condition && player.NotesPassed() >= metadata.SectionStart && player.NotesPassed() < metadata.SectionEnd
+            }
+            this_player_trigger_whens = trigger_when(is_you_rock_reached_quickplay()) && disable_when(player.Health() < prev(player.Health()) && range_condition, until = song_position() < 0.5) && this_player_setup_whens
+        } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_NOTES_HIT) {
+            tracked_notes_hit = player.NotesHit()
+            tracked_notes_passed = player.NotesPassed()
+            if (length(metadata.SectionIndicies) > 0) {
+                tracked_notes_hit = 0
+                tracked_notes_passed = 0
+                for i in metadata.SectionIndicies {
+                    tracked_notes_hit = tracked_notes_hit + player.NotesHitInSection(i)
+                    tracked_notes_passed = tracked_notes_passed + player.NotesPassedInSection(i)
+                }
+            }
+            this_player_trigger_whens = trigger_when(
+                is_you_rock_reached_quickplay()
+            ) && (
+                (tracked_notes_passed - tracked_notes_hit) <= (metadata.NotesHitTotal - metadata.NotesHitTarget)
+            ) && this_player_setup_whens
+
+        } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_STAR_POWERS_HIT) {
+            this_player_trigger_whens = trigger_when(is_you_rock_reached_quickplay() && player.StarPowerPhrasesHit() >=  metadata.SpPhrasesHitTarget) && this_player_setup_whens
+        } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_GREEN_ROCK_METER) {
+            this_player_trigger_whens = trigger_when(is_you_rock_reached_quickplay()) && disable_when(player.Health() < (4.0 / 3.0), until = song_position() < 0.5) && this_player_setup_whens
+        } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_STARS_EARNED) {
+            this_player_trigger_whens = trigger_when(is_you_rock_reached_quickplay() && band_stars_progress() >=  metadata.StarTarget) && this_player_setup_whens
+        } else {
+            assert(false, format("Song {0} has a Power Challenge achievement with an unsupported target {1}", song.Title, metadata.ChallengeType))
+        }
+        player_trigger_whens = player_trigger_whens || this_player_trigger_whens
+    }
+
+    return player_trigger_whens
+}
+
+function power_challenge_description(song) {
+    metadata = song.PowerChallengeAchievement
+    difficulty_string = "Expert"
+    instrument_metadata = array_filter(song.Instruments, i => i.Instrument == metadata.Instrument)[0]
+    if (instrument_metadata.ExpertPlusAvailable) {
+        difficulty_string = "Expert+"
+    }
+
+    if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_AVERAGE_MULTIPLIER) {
+        target_string = format("with an average multiplier of {0}x", metadata.AverageMultiplierTarget)
+    } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_STREAK_HELD) {
+        range_string = " across the entire song"
+        if (metadata.SectionStart != -1) {
+            section_string = "section"
+            if (metadata.MultipleSections == true) {
+                section_string = "sections"
+            }
+            range_string = format(" during the \"{0}\" {1}", metadata.SectionName, section_string)
+        }
+        target_string = format("while maintaining your streak{0}", range_string)
+    } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_NOTES_HIT) {
+        range_string = " across the entire song"
+        if (length(metadata.SectionIndicies) > 0) {
+            section_string = "section"
+            if (metadata.MultipleSections == true) {
+                section_string = "sections"
+            }
+            range_string = format(" in the \"{0}\" {1}", metadata.SectionName, section_string)
+        }
+        target_string = format("while hitting {0} of {1} notes{2}", metadata.NotesHitTarget, metadata.NotesHitTotal, range_string)
+    } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_STAR_POWERS_HIT) {
+        target_string = format("while hitting at least {0} Star Power phrases", metadata.SpPhrasesHitTarget)
+    } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_GREEN_ROCK_METER) {
+        target_string = "while keeping your rock meter in the green at all times"
+    } else if (metadata.ChallengeType == POWER_CHALLENGE_TARGET_STARS_EARNED) {
+        target_string = format("with at least {0} stars", metadata.StarTarget)
+    } else {
+        assert(false, format("Song {0} has a Power Challenge achievement with an unsupported target {1}", song.Title, metadata.ChallengeType))
+    }
+
+    if (length(metadata.Powers) == 1) {
+        power_string = format("{0} power (and your choice of a second power)", POWER_TO_NAME[metadata.Powers[0]])
+    } else {
+        power_string = format("{0} and {1} powers", POWER_TO_NAME[metadata.Powers[0]], POWER_TO_NAME[metadata.Powers[1]])
+    }
+
+    hyperspeed_string = ""
+    if (metadata.HyperSpeed >= 0) {
+        hyperspeed_string = format(" and with the Hyper-Speed Extra set to at least {0}", metadata.HyperSpeed)
+    }
+
+    color_shuffle_string = ""
+    if (metadata.ColorShuffle == true) {
+        color_shuffle_string = " and with the Color Shuffle Extra enabled"
+    }
+
+    return format("Clear \"{0}\" in Power Challenge mode on {1} {2} {3} using the {4}{5}{6}", song.Title, difficulty_string, INSTRUMENT_TO_NAME[metadata.Instrument], target_string, power_string, hyperspeed_string, color_shuffle_string)
+}
+
+function void_power_challenge_star_trigger(song, stars) {
     player_trigger_whens = always_false()
     for player in [PLAYER_1, PLAYER_2, PLAYER_3, PLAYER_4] {
         player_trigger_whens = player_trigger_whens
@@ -35609,11 +37917,11 @@ function power_challenge_star_trigger(song, stars) {
         && !is_no_fail_on()
         && !are_leaderboards_disabled_due_to_pausing()
         && is_you_rock_reached_quickplay()
-        && band_stars_with_100_percent_star() >= stars
+        && band_stars_progress() >= stars
         && player_trigger_whens
 }
 
-function power_challenge_star_trigger_two_songs(song_1, song_2, stars) {
+function void_power_challenge_star_trigger_two_songs(song_1, song_2, stars) {
     player_trigger_whens = always_false()
     for player in [PLAYER_1, PLAYER_2, PLAYER_3, PLAYER_4] {
         player_trigger_whens = player_trigger_whens
@@ -36673,7 +38981,6 @@ for song in SONGS {
 
     // NOTE: We're only handling these sources for now.
     if (song.Source == SOURCE_GHWOR_DLC || song.Source == SOURCE_GHWOR) {
-    assert(song.PowerChallengeAchievement.StarTarget != -1, format("{0} needs a Power Challenge star target", song.Title))
     
     if (song.Source == SOURCE_GHWOR) {
         set = 0
@@ -36686,12 +38993,12 @@ for song in SONGS {
         other_song = array_filter(SONGS, s => s.Title == "Suicide & Redemption K.H.")[0]
         assert(other_song.Artist == "Metallica", "Suicide & Redemption K.H. could not be found")
         achievement(
-            title = "Suicide & Redemption - Power Challenge",
-            description = format("Clear either version of \"Suicide & Redemption\" in Power Challenge mode with {0} stars on Expert or Expert+ difficulty with any instrument", song.PowerChallengeAchievement.StarTarget),
-            points = song.PowerChallengeAchievement.Metadata.Points,
-            id = song.PowerChallengeAchievement.Metadata.Id,
+            title = "[VOID] Suicide & Redemption - Legacy Power Challenge",
+            description = format("Clear either version of \"Suicide & Redemption\" in Power Challenge mode with {0} stars on Expert or Expert+ difficulty with any instrument", song.VoidPowerChallengeAchievement.StarTarget),
+            points = song.VoidPowerChallengeAchievement.Metadata.Points,
+            id = song.VoidPowerChallengeAchievement.Metadata.Id,
             set = set,
-            trigger = power_challenge_star_trigger_two_songs(song, other_song, song.PowerChallengeAchievement.StarTarget)
+            trigger = void_power_challenge_star_trigger_two_songs(song, other_song, song.VoidPowerChallengeAchievement.StarTarget)
         )
 
         // The full band challenges still exists for both.
@@ -36720,12 +39027,12 @@ for song in SONGS {
         other_song = array_filter(SONGS, s => s.Title == "Sweet Home Alabama (Live) (GH5)")[0]
         assert(other_song.Artist == "Lynyrd Skynyrd", "Sweet Home Alabama (Live) (GH5) could not be found")
         achievement(
-            title = "Sweet Home Alabama (Live) - Power Challenge",
-            description = format("Clear \"Sweet Home Alabama (Live)\" in Power Challenge mode with {0} stars on Expert or Expert+ difficulty with any instrument", song.PowerChallengeAchievement.StarTarget),
-            points = song.PowerChallengeAchievement.Metadata.Points,
-            id = song.PowerChallengeAchievement.Metadata.Id,
+            title = "[VOID] Sweet Home Alabama (Live) - Legacy Power Challenge",
+            description = format("Clear \"Sweet Home Alabama (Live)\" in Power Challenge mode with {0} stars on Expert or Expert+ difficulty with any instrument", song.VoidPowerChallengeAchievement.StarTarget),
+            points = song.VoidPowerChallengeAchievement.Metadata.Points,
+            id = song.VoidPowerChallengeAchievement.Metadata.Id,
             set = set,
-            trigger = power_challenge_star_trigger_two_songs(song, other_song, song.PowerChallengeAchievement.StarTarget)
+            trigger = void_power_challenge_star_trigger_two_songs(song, other_song, song.VoidPowerChallengeAchievement.StarTarget)
         )
 
         achievement(
@@ -36774,13 +39081,35 @@ for song in SONGS {
         // These are the repeat cases which need to be skipped.
     } else {
         achievement(
+            title = "[VOID] " + song.Title + " - Legacy Power Challenge",
+            description = format("Clear \"{0}\" in Power Challenge mode with {1} stars on Expert or Expert+ difficulty with any instrument", song.Title, song.VoidPowerChallengeAchievement.StarTarget),
+            points = song.VoidPowerChallengeAchievement.Metadata.Points,
+            id = song.VoidPowerChallengeAchievement.Metadata.Id,
+            set = set,
+            trigger = void_power_challenge_star_trigger(song, song.VoidPowerChallengeAchievement.StarTarget)
+        )
+
+        assert(song.PowerChallengeAchievement.Metadata.Title == song.VoidPowerChallengeAchievement.Metadata.Title, format("Song {0} hasn't had its Power Challenge title copied!", song.Title))
+        if (length(song.PowerChallengeAchievement.Powers) == 2) {
+            assert(song.PowerChallengeAchievement.Powers[0] < song.PowerChallengeAchievement.Powers[1], format("Song {0} has its Power Challenge powers out of order.", song.Title))
+        }
+        if (song.PowerChallengeAchievement.ChallengeType == POWER_CHALLENGE_TARGET_GREEN_ROCK_METER) {
+            assert(array_contains(song.PowerChallengeAchievement.Powers, POWER_CROWD_HYPER), format("Song {0} is a GREEN_ROCK_METER challenge but doesn't require the Crowd Hyper power.", song.Title))
+        }
+        if (song.PowerChallengeAchievement.ChallengeType == POWER_CHALLENGE_TARGET_STREAK_HELD) {
+            assert(array_contains(song.PowerChallengeAchievement.Powers, POWER_STREAK_GUARDIAN), format("Song {0} is a STREAK_HELD challenge but doesn't require the Streak Guardian power.", song.Title))
+        }
+        assert(song.PowerChallengeAchievement.ChallengeType != POWER_CHALLENGE_TARGET_STAR_POWERS_HIT, format("Song {0} is a STAR_POWERS_HIT challenge and needs to be switched with a different challenge.", song.Title))
+        assert(song.PowerChallengeAchievement.ChallengeType != POWER_CHALLENGE_TARGET_GENERATED_SP_STREAKS, format("Song {0} is a GENERATED_SP_STREAKS challenge and needs to be switched with a different challenge.", song.Title))
+        assert(song.PowerChallengeAchievement.ChallengeType != POWER_CHALLENGE_TARGET_STARS_EARNED, format("Song {0} is a STARS_EARNED challenge and needs to be switched with a different challenge.", song.Title))
+        achievement(
             title = song.PowerChallengeAchievement.Metadata.Title,
-            // title = format("{0} - Power Challenge", song.Title),
-            description = format("Clear \"{0}\" in Power Challenge mode with {1} stars on Expert or Expert+ difficulty with any instrument", song.Title, song.PowerChallengeAchievement.StarTarget),
+            description = power_challenge_description(song),
+            // description = song.PowerChallengeAchievement.Description,
             points = song.PowerChallengeAchievement.Metadata.Points,
             id = song.PowerChallengeAchievement.Metadata.Id,
             set = set,
-            trigger = power_challenge_star_trigger(song, song.PowerChallengeAchievement.StarTarget)
+            trigger = power_challenge_trigger(song)
         )
 
         corrected_title = song.Title
@@ -36940,7 +39269,7 @@ for song in SONGS {
                 start = leaderboard_power_challenge_start_two_songs(song, other_song, instrument.Instrument),
                 cancel = (!was_in_song() && !is_saving()) || are_leaderboards_disabled_due_to_pausing() || song_position() < 0.0,
                 submit = is_you_rock_reached_quickplay(),
-                value = band_stars_with_100_percent_star(),
+                value = band_stars_progress(),
                 format = "VALUE"
             )
         } else if (instrument.Instrument != INSTRUMENT_GUITAR && song.Title == "Suicide & Redemption K.H.") {
@@ -37022,7 +39351,7 @@ for song in SONGS {
                 start = leaderboard_power_challenge_start_two_songs(song, other_song, instrument.Instrument),
                 cancel = (!was_in_song() && !is_saving()) || are_leaderboards_disabled_due_to_pausing() || song_position() < 0.0,
                 submit = is_you_rock_reached_quickplay(),
-                value = band_stars_with_100_percent_star(),
+                value = band_stars_progress(),
                 format = "VALUE"
             )
         } else if (song.Title == "Sweet Home Alabama (Live) (GH5)") {
@@ -37085,7 +39414,7 @@ for song in SONGS {
                 start = leaderboard_power_challenge_start(song, instrument.Instrument),
                 cancel = (!was_in_song() && !is_saving()) || are_leaderboards_disabled_due_to_pausing() || song_position() < 0.0,
                 submit = is_you_rock_reached_quickplay(),
-                value = band_stars_with_100_percent_star(),
+                value = band_stars_progress(),
                 format = "VALUE"
             )
 
@@ -38219,7 +40548,7 @@ function six_star_achievement_trigger() {
         && !is_no_fail_on()
         && !are_leaderboards_disabled_due_to_pausing()
         && is_you_rock_reached_quickplay()
-        && band_stars_with_100_percent_star() == 6
+        && band_stars_progress() >= 6
         && player_trigger_whens
 }
 
@@ -38274,12 +40603,23 @@ achievement(
 //     trigger = always_false()
 // )
 
+function leader_profile_stars() {
+    // This is a bit hacky, but all four players are exactly 0x82f8 bytes apart, so we can use the leader ID as an array index here.
+    // 0x12c4d7e0 is the PLAYER_1 start, and 0x08f8 is the profile stars counter.
+    return dword_be(leader_player_id() * 0x82f8 + 0x12c4d7e0 + 0x08f8)
+}
+
 function was_stars_reached(stars) {
     return is_in_quickplay_mode()
         && is_you_rock_reached_quickplay()
-        && prior(profile_stars()) < stars
-        && disable_when(repeated(10, prior(profile_stars()) != prev(profile_stars())), until = prior(profile_stars()) == prev(profile_stars())) // Give it a 10 frame buffer between when the stars update and when the You Rock triggers.
-        && measured(profile_stars() >= stars)
+        && prior(leader_profile_stars()) < stars
+        && disable_when(
+            repeated(
+                10,
+                prior(leader_profile_stars()) != prev(leader_profile_stars())
+            ),
+            until = prior(leader_profile_stars()) == prev(leader_profile_stars())) // Give it a 10 frame buffer between when the stars update and when the You Rock triggers.
+        && measured(leader_profile_stars() >= stars)
 }
 
 achievement(
@@ -38330,7 +40670,7 @@ leaderboard(
         && is_you_rock_reached_quickplay(),
     cancel = always_false(),
     submit = is_you_rock_reached_quickplay(),
-    value = profile_stars(),
+    value = leader_profile_stars(),
     format = "VALUE"
 )
 
@@ -38538,7 +40878,7 @@ rich_presence_display("[{0}{1}|{2}{3}|{4}{5}|{6}{7}]{8} - Getting ready to rock,
     rich_presence_lookup("Difficulty", PLAYER_4.Difficulty() * PLAYER_4.IsActiveValue(), DIFFICULTY_TO_RP, fallback = "?"),
     rich_presence_lookup("Instrument", PLAYER_4.Instrument() * PLAYER_4.IsActiveValue(), INSTRUMENT_TO_RP, fallback = "?"),
     rich_presence_lookup("CheatDetector", ((no_fail_value() + 1) / 2) + PLAYER_1.RichPresenceActiveWithCheats() + PLAYER_2.RichPresenceActiveWithCheats() + PLAYER_3.RichPresenceActiveWithCheats() + PLAYER_4.RichPresenceActiveWithCheats(), CHEAT_DETECTOR_RP, fallback = " [CHEATS ON]"),
-    rich_presence_macro("Number", profile_stars())
+    rich_presence_macro("Number", leader_profile_stars())
 )
 
 // #endregion
